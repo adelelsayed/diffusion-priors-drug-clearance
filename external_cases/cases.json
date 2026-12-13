@@ -1,0 +1,3231 @@
+[
+ {
+  "id": "ext01",
+  "source": "Fransson M, Hellden A, Ostholm Balkhed A, et al. Case Report: Subtherapeutic Vancomycin and Meropenem Concentrations due to Augmented Renal Clearance in a Patient With Intracranial Infection Caused by Streptococcus intermedius. Front Pharmacol. 2021;12:728075. doi:10.3389/fphar.2021.728075",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8527190/",
+  "license_or_access": "CC BY 4.0 (open access, PMC)",
+  "setting": "ICU",
+  "age": 34,
+  "female": 0,
+  "weight": 120.0,
+  "height": 197,
+  "icu": 1,
+  "scr_prior": 0.77,
+  "scr": [
+   [
+    -168,
+    0.554
+   ],
+   [
+    -144,
+    0.498
+   ],
+   [
+    -120,
+    0.475
+   ],
+   [
+    -96,
+    0.464
+   ],
+   [
+    24,
+    0.52
+   ],
+   [
+    48,
+    0.498
+   ],
+   [
+    72,
+    0.498
+   ],
+   [
+    96,
+    0.667
+   ],
+   [
+    120,
+    0.577
+   ],
+   [
+    144,
+    0.486
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    2.0,
+    2000
+   ],
+   [
+    8,
+    2.0,
+    1500
+   ],
+   [
+    16,
+    2.0,
+    1500
+   ],
+   [
+    24,
+    2.0,
+    1500
+   ],
+   [
+    32,
+    2.0,
+    1500
+   ],
+   [
+    40,
+    2.0,
+    1500
+   ],
+   [
+    48,
+    2.0,
+    2000
+   ],
+   [
+    56,
+    2.0,
+    2000
+   ],
+   [
+    64,
+    2.0,
+    2000
+   ],
+   [
+    72,
+    2.0,
+    2000
+   ],
+   [
+    80,
+    2.0,
+    2000
+   ],
+   [
+    88,
+    2.0,
+    2000
+   ],
+   [
+    96,
+    2.0,
+    2000
+   ],
+   [
+    102,
+    2.0,
+    2000
+   ],
+   [
+    108,
+    2.0,
+    2000
+   ],
+   [
+    114,
+    2.0,
+    2000
+   ],
+   [
+    120,
+    2.0,
+    2000
+   ],
+   [
+    128,
+    2.0,
+    2000
+   ],
+   [
+    136,
+    2.0,
+    2000
+   ],
+   [
+    144,
+    2.0,
+    1500
+   ],
+   [
+    150,
+    2.0,
+    1500
+   ],
+   [
+    156,
+    2.0,
+    1500
+   ],
+   [
+    162,
+    2.0,
+    1500
+   ],
+   [
+    168,
+    2.0,
+    1500
+   ],
+   [
+    174,
+    2.0,
+    1500
+   ],
+   [
+    180,
+    2.0,
+    1500
+   ],
+   [
+    186,
+    2.0,
+    1500
+   ],
+   [
+    192,
+    2.0,
+    1500
+   ],
+   [
+    198,
+    2.0,
+    1500
+   ],
+   [
+    204,
+    2.0,
+    1500
+   ],
+   [
+    210,
+    2.0,
+    1500
+   ],
+   [
+    216,
+    2.0,
+    1500
+   ],
+   [
+    222,
+    2.0,
+    1500
+   ],
+   [
+    228,
+    2.0,
+    1500
+   ],
+   [
+    234,
+    2.0,
+    1500
+   ],
+   [
+    240,
+    2.0,
+    1500
+   ],
+   [
+    246,
+    2.0,
+    1500
+   ],
+   [
+    252,
+    2.0,
+    1500
+   ],
+   [
+    258,
+    2.0,
+    1500
+   ],
+   [
+    264,
+    2.0,
+    1500
+   ],
+   [
+    270,
+    2.0,
+    1500
+   ],
+   [
+    276,
+    2.0,
+    1500
+   ],
+   [
+    282,
+    2.0,
+    1500
+   ],
+   [
+    288,
+    2.0,
+    1500
+   ],
+   [
+    294,
+    2.0,
+    1500
+   ],
+   [
+    300,
+    2.0,
+    1500
+   ],
+   [
+    306,
+    2.0,
+    1500
+   ],
+   [
+    312,
+    2.0,
+    1500
+   ],
+   [
+    318,
+    2.0,
+    1500
+   ],
+   [
+    324,
+    2.0,
+    1500
+   ],
+   [
+    330,
+    2.0,
+    1500
+   ]
+  ],
+  "levels": [
+   [
+    23.9,
+    6.5,
+    "trough"
+   ],
+   [
+    47.9,
+    9.8,
+    "trough"
+   ],
+   [
+    71.9,
+    9.0,
+    "trough"
+   ],
+   [
+    95.9,
+    22.3,
+    "trough"
+   ],
+   [
+    119.9,
+    11.7,
+    "trough"
+   ],
+   [
+    167.9,
+    14.6,
+    "trough"
+   ],
+   [
+    173.9,
+    12.6,
+    "trough"
+   ],
+   [
+    191.9,
+    12.0,
+    "trough"
+   ],
+   [
+    239.9,
+    15.1,
+    "trough"
+   ],
+   [
+    263.9,
+    19.6,
+    "trough"
+   ],
+   [
+    287.9,
+    18.7,
+    "trough"
+   ],
+   [
+    311.9,
+    19.3,
+    "trough"
+   ]
+  ],
+  "labs": {
+   "cystatin_c_mg_L": [
+    [
+     48,
+     0.79
+    ],
+    [
+     72,
+     0.61
+    ],
+    [
+     96,
+     0.79
+    ],
+    [
+     120,
+     0.64
+    ],
+    [
+     144,
+     0.7
+    ]
+   ],
+   "bun": [
+    [
+     48,
+     5.9
+    ],
+    [
+     72,
+     7.3
+    ],
+    [
+     96,
+     9.8
+    ],
+    [
+     120,
+     7.0
+    ],
+    [
+     144,
+     6.7
+    ]
+   ],
+   "measured_crcl_ml_min": [
+    [
+     48,
+     305
+    ],
+    [
+     72,
+     272
+    ],
+    [
+     96,
+     170
+    ],
+    [
+     120,
+     139
+    ],
+    [
+     144,
+     294
+    ]
+   ],
+   "iohexol_gfr_ml_min": [
+    [
+     24,
+     177
+    ],
+    [
+     144,
+     189
+    ]
+   ],
+   "measured_vanc_cl_total_ml_min": [
+    [
+     24,
+     190
+    ],
+    [
+     72,
+     237
+    ],
+    [
+     144,
+     199
+    ]
+   ]
+  },
+  "dx": {
+   "chf": null,
+   "diabetes": null,
+   "ckd": 0,
+   "cirrhosis": null,
+   "sepsis": null,
+   "surgical": 1
+  },
+  "infection": "S. intermedius meningitis, multiple brain abscesses, ventriculitis, endophthalmitis (dental source); EVD, abscess drainage",
+  "mrsa": false,
+  "nephrotoxins": [
+   "high-dose meropenem",
+   "TMP-SMX day 11 (raises SCr by blocking tubular creatinine secretion)",
+   "rifampicin",
+   "intrathecal vancomycin 10-20 mg on days 9-21 (not in doses)"
+  ],
+  "outcome": "Persistently low troughs on standard doses (ARC: measured CrCl up to 305 mL/min while iohexol GFR normal); target 15-20 mg/L reached only on 1.5 g q6h from day 14. No AKI. Recovered, discharged after 6 weeks; left eye enucleated.",
+  "clinician_actions": "Escalated 1.5 g x3 -> 2 g x3 (day 10) -> 2 g x4 (day 12) -> 2 g x3 (day 13, after trough 22.3) -> 1.5 g x4 (day 14 on) to reach troughs 15-20 mg/L.",
+  "assumptions": [
+   "Source gives doses as 'n x per day' per hospital day without clock times; doses placed evenly (q8h for x3, q6h for x4) from hour 0 = first dose on hospital day 8.",
+   "Day 8 entry '2 g bolus + 1.5 g x3' read as 2 g loading dose then 1.5 g q8h (two doses on day 8); the source could also mean three 1.5 g doses on day 8.",
+   "Infusion 2 h for every dose (the paper's clearance protocol sampled 'immediately after the two hour infusion').",
+   "Each daily trough placed 0.1 h before the first dose of that day; actual draw times not reported (day-12 value 22.3 may have been drawn later in the day).",
+   "Day 15 reports two troughs '14.6/12.6'; placed before the 1st and 2nd doses of day 15.",
+   "SCr days 1-4 are pre-treatment admission values (negative hours); SCr/clearances assumed drawn at the start of each day.",
+   "scr_prior = mean of 7 historical values (2012-2019, 68.1 umol/L).",
+   "ICU stay assumed for the whole vancomycin window (transfer to neuro-ICU described, date not given).",
+   "Urea mmol/L converted to BUN mg/dL by x2.8; creatinine umol/L / 88.4."
+  ]
+ },
+ {
+  "id": "ext02",
+  "source": "Miljkovic M, Dragojevic-Simic V, Kovacevic A, Stamenkovic D, Durasinovic T, Kostic D, Rancic N. The influence of augmented renal clearance on vancomycin blood concentrations in patients with traumatic brain injury: case report. Serbian Journal of Anesthesia and Intensive Therapy (SJAIT). 2022;44(1-2):21-26. doi:10.5937/sjait2202021M",
+  "url": "https://scindeks-clanci.ceon.rs/data/pdf/2217-7744/2022/2217-77442201021M.pdf",
+  "license_or_access": "Open access (DOAJ-indexed journal, free PDF); licence not stated in PDF - numbers only extracted",
+  "setting": "ICU",
+  "age": 19,
+  "female": 0,
+  "weight": 75.0,
+  "height": null,
+  "icu": 1,
+  "scr_prior": null,
+  "scr": [
+   [
+    312,
+    0.52
+   ],
+   [
+    360,
+    0.385
+   ],
+   [
+    432,
+    0.452
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    12,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    36,
+    1.0,
+    1000
+   ],
+   [
+    48,
+    1.0,
+    1000
+   ],
+   [
+    60,
+    1.0,
+    1000
+   ],
+   [
+    72,
+    1.0,
+    1000
+   ],
+   [
+    84,
+    1.0,
+    1000
+   ],
+   [
+    96,
+    1.0,
+    1000
+   ],
+   [
+    108,
+    1.0,
+    1000
+   ],
+   [
+    120,
+    1.0,
+    1000
+   ],
+   [
+    132,
+    1.0,
+    1000
+   ],
+   [
+    144,
+    1.0,
+    1000
+   ],
+   [
+    156,
+    1.0,
+    1000
+   ],
+   [
+    168,
+    1.0,
+    1000
+   ],
+   [
+    180,
+    1.0,
+    1000
+   ],
+   [
+    192,
+    1.0,
+    1000
+   ],
+   [
+    204,
+    1.0,
+    1000
+   ],
+   [
+    216,
+    1.0,
+    1000
+   ],
+   [
+    228,
+    1.0,
+    1000
+   ],
+   [
+    240,
+    1.0,
+    1000
+   ],
+   [
+    252,
+    1.0,
+    1000
+   ],
+   [
+    264,
+    1.0,
+    1000
+   ],
+   [
+    276,
+    1.0,
+    1000
+   ],
+   [
+    288,
+    1.0,
+    1000
+   ],
+   [
+    300,
+    1.0,
+    1000
+   ],
+   [
+    312,
+    1.0,
+    1000
+   ],
+   [
+    324,
+    1.0,
+    1000
+   ],
+   [
+    336,
+    1.0,
+    1000
+   ],
+   [
+    344,
+    1.0,
+    1000
+   ],
+   [
+    352,
+    1.0,
+    1000
+   ],
+   [
+    360,
+    1.0,
+    1000
+   ],
+   [
+    368,
+    1.0,
+    1000
+   ],
+   [
+    376,
+    1.0,
+    1000
+   ],
+   [
+    384,
+    1.0,
+    1000
+   ],
+   [
+    392,
+    1.0,
+    1000
+   ],
+   [
+    400,
+    1.0,
+    1000
+   ],
+   [
+    408,
+    1.0,
+    1000
+   ],
+   [
+    416,
+    1.0,
+    1000
+   ],
+   [
+    424,
+    1.0,
+    1000
+   ],
+   [
+    432,
+    1.0,
+    1000
+   ],
+   [
+    440,
+    1.0,
+    1000
+   ],
+   [
+    448,
+    1.0,
+    1000
+   ]
+  ],
+  "levels": [
+   [
+    311.9,
+    1.33,
+    "trough"
+   ],
+   [
+    359.9,
+    2.37,
+    "trough"
+   ],
+   [
+    431.9,
+    2.32,
+    "trough"
+   ]
+  ],
+  "labs": {
+   "bun": [
+    [
+     312,
+     18.5
+    ],
+    [
+     360,
+     17.1
+    ],
+    [
+     432,
+     18.8
+    ]
+   ],
+   "wbc": [
+    [
+     312,
+     8.59
+    ],
+    [
+     360,
+     7.02
+    ],
+    [
+     432,
+     6.53
+    ]
+   ],
+   "hemoglobin": [
+    [
+     312,
+     8.8
+    ],
+    [
+     360,
+     7.9
+    ],
+    [
+     432,
+     8.5
+    ]
+   ],
+   "crp_mg_L": [
+    [
+     312,
+     225.36
+    ],
+    [
+     360,
+     146.06
+    ],
+    [
+     432,
+     95.59
+    ]
+   ],
+   "total_protein_g_L": [
+    [
+     312,
+     58
+    ],
+    [
+     360,
+     51
+    ],
+    [
+     432,
+     50
+    ]
+   ],
+   "crcl_cockcroft_gault_ml_min": [
+    [
+     312,
+     242
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     432,
+     279
+    ]
+   ]
+  },
+  "dx": {
+   "chf": 0,
+   "diabetes": 0,
+   "ckd": 0,
+   "cirrhosis": 0,
+   "sepsis": 1,
+   "surgical": 1
+  },
+  "infection": "Post-craniotomy secondary infection after polytrauma/TBI; gram-negative sepsis diagnosed day 8; vancomycin empirical",
+  "mrsa": null,
+  "nephrotoxins": [
+   "colistimethate 3 MIU q8h",
+   "meropenem",
+   "tigecycline",
+   "fluconazole"
+  ],
+  "outcome": "Very low levels throughout (1.3-2.4 mg/L) with Cockcroft-Gault CrCl 242-328 mL/min and increased diuresis; no AKI. Vancomycin stopped after 19 days, switched per antibiogram.",
+  "clinician_actions": "Day 14 trough 1.33 mg/L -> 1 g q12h increased to 1 g q8h; still subtherapeutic on days 16 and 19; stopped day 19.",
+  "assumptions": [
+   "Body weight not reported; 75 kg back-calculated from the paper's Cockcroft-Gault CrCl (242/328/279 mL/min) with age 19 and SCr 46/34/40 umol/L (all three give 74.9-75.1 kg).",
+   "Dose clock times not reported; 1 g q12h from hour 0, switch to q8h assumed at hour 336 (start of day 15) after the day-14 trough.",
+   "Infusion 1 h per 1 g assumed.",
+   "'Day 14/16/19 of vancomycin therapy' mapped to hours 312/360/432 (day d starts at (d-1)*24); troughs 0.1 h before the dose at that time. Day 16/19 values described as 'plasma concentrations'; assumed troughs.",
+   "No SCr before day 14 reported ('low serum creatinine from the beginning of hospitalization').",
+   "Urea mmol/L x2.8 = BUN mg/dL; haemoglobin g/L /10 = g/dL."
+  ]
+ },
+ {
+  "id": "ext03",
+  "source": "Pata RK, Bastola C, Nway N, Patel MJ, Adhikari S. Augmented Renal Clearance in a Case of Sepsis Leading to Vancomycin Failure Despite Increasing Dose As per the Estimated Glomerular Filtration Rate. Cureus. 2021;13(3):e14183. doi:10.7759/cureus.14183",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082475/",
+  "license_or_access": "CC BY (Cureus, open access, PMC)",
+  "setting": "ICU",
+  "age": 30,
+  "female": 0,
+  "weight": 72.5,
+  "height": 190.5,
+  "icu": 1,
+  "scr_prior": null,
+  "scr": [
+   [
+    0,
+    0.96
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    12,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    36,
+    1.0,
+    1000
+   ],
+   [
+    44,
+    1.0,
+    1000
+   ],
+   [
+    52,
+    1.0,
+    1000
+   ],
+   [
+    60,
+    1.0,
+    1000
+   ],
+   [
+    68,
+    1.0,
+    1000
+   ],
+   [
+    76,
+    1.0,
+    1000
+   ],
+   [
+    82,
+    1.0,
+    1000
+   ],
+   [
+    88,
+    1.0,
+    1000
+   ],
+   [
+    94,
+    1.0,
+    1000
+   ]
+  ],
+  "levels": [
+   [
+    35.9,
+    5.8,
+    "trough"
+   ],
+   [
+    75.9,
+    9.6,
+    "trough"
+   ]
+  ],
+  "labs": {
+   "bun": [
+    [
+     0,
+     12.9
+    ]
+   ],
+   "lactate": [
+    [
+     0,
+     2.8
+    ]
+   ],
+   "bicarbonate": [
+    [
+     0,
+     26
+    ]
+   ],
+   "total_protein_g_dL": [
+    [
+     0,
+     5.6
+    ]
+   ],
+   "egfr_ml_min_1_73": [
+    [
+     0,
+     96.5
+    ],
+    [
+     48,
+     134.08
+    ]
+   ]
+  },
+  "dx": {
+   "chf": 0,
+   "diabetes": 0,
+   "ckd": 0,
+   "cirrhosis": 0,
+   "sepsis": 1,
+   "surgical": 0
+  },
+  "infection": "MRSA necrotising/cavitating pneumonia with sepsis (BAL MRSA), IV drug use; progressed to severe ARDS",
+  "mrsa": true,
+  "nephrotoxins": [
+   "meropenem days 1-4"
+  ],
+  "outcome": "Persistently subtherapeutic levels despite 4.25 g/day; eGFR rose to 161.9 mL/min/1.73m2 by day 6 (ARC). Severe ARDS; died hospital day 8. Switched to ceftaroline + daptomycin.",
+  "clinician_actions": "1 g q12h -> 1 g q8h after trough 5.8 -> 1 g q6h on day 4 after level 9.6 -> 4.25 g/day in 4 doses days 5-6 (not included: no further levels) -> switched to ceftaroline + daptomycin.",
+  "assumptions": [
+   "Levels reported in 'mg/dl'; interpreted as mg/L (ug/mL) - mg/dL is not plausible for vancomycin.",
+   "First trough 'after 3 initial doses' placed before the 4th dose (hour 36). q8h assumed to start with that 4th dose.",
+   "Day-4 level (type not stated) assumed to be a trough before a q8h dose at hour 76; q6h assumed to start at hour 76.",
+   "Infusion 1 h per 1 g; no clock times reported. Doses after hour 94 (4.25 g/day) omitted because no later levels and the split was not given.",
+   "Height 6 ft 3 in = 190.5 cm. ICU assumed (intubated for hypoxaemic respiratory failure).",
+   "eGFR 134.08 placed at day 3 (hour 48) per text; other eGFR values not dated."
+  ]
+ },
+ {
+  "id": "ext04",
+  "source": "Sawada A, Kawanishi K, Morikawa S, et al. Biopsy-proven vancomycin-induced acute kidney injury: a case report and literature review. BMC Nephrol. 2018;19:72. doi:10.1186/s12882-018-0845-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5872390/",
+  "license_or_access": "CC BY 4.0 (BMC, PMC)",
+  "setting": "ward",
+  "age": 41,
+  "female": 0,
+  "weight": 90.0,
+  "height": 168,
+  "icu": 0,
+  "scr_prior": 0.9,
+  "scr": [
+   [
+    0,
+    1.031
+   ],
+   [
+    48,
+    0.94
+   ],
+   [
+    120,
+    4.71
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.5,
+    1500
+   ],
+   [
+    12,
+    1.5,
+    1500
+   ],
+   [
+    24,
+    1.5,
+    1500
+   ],
+   [
+    36,
+    1.5,
+    1500
+   ],
+   [
+    48,
+    1.5,
+    1500
+   ],
+   [
+    56,
+    1.5,
+    1500
+   ],
+   [
+    64,
+    1.5,
+    1500
+   ],
+   [
+    72,
+    1.5,
+    1500
+   ],
+   [
+    80,
+    1.5,
+    1500
+   ],
+   [
+    88,
+    1.5,
+    1500
+   ],
+   [
+    96,
+    1.5,
+    1500
+   ],
+   [
+    104,
+    1.5,
+    1500
+   ],
+   [
+    112,
+    1.5,
+    1500
+   ]
+  ],
+  "levels": [
+   [
+    47.9,
+    9.24,
+    "trough"
+   ],
+   [
+    119.9,
+    80.48,
+    "trough"
+   ]
+  ],
+  "labs": {
+   "bun": [
+    [
+     0,
+     22.0
+    ]
+   ],
+   "albumin": [
+    [
+     0,
+     2.9
+    ]
+   ],
+   "wbc": [
+    [
+     0,
+     25.7
+    ]
+   ],
+   "hemoglobin": [
+    [
+     0,
+     13.6
+    ]
+   ],
+   "crp_mg_dL": [
+    [
+     0,
+     28.8
+    ]
+   ]
+  },
+  "dx": {
+   "chf": 0,
+   "diabetes": 1,
+   "ckd": 0,
+   "cirrhosis": 0,
+   "sepsis": null,
+   "surgical": 1
+  },
+  "infection": "Fournier gangrene (E. coli, E. faecalis in wound), surgical debridement",
+  "mrsa": false,
+  "nephrotoxins": [
+   "piperacillin-tazobactam 4.5 g q8h",
+   "aldosterone-receptor blocker (antihypertensive)"
+  ],
+  "outcome": "AKI: SCr 91 -> 416 umol/L by day 6 (peak 1020), oliguria 100 mL/day, +10 kg; trough 80.48. Haemodialysis days 6-17 (7 sessions). Biopsy day 18: ATN + focal AIN. Discharged day 49 off dialysis (SCr 145 umol/L).",
+  "clinician_actions": "Day 3 trough 9.24 judged low (target 15-20) -> increased 1.5 g q12h to 1.5 g q8h. Day 6 AKI -> vancomycin and pip-tazo stopped, switched to ampicillin-sulbactam, haemodialysis.",
+  "assumptions": [
+   "Hour 0 = first dose on admission day (day 1); day d -> (d-1)*24. Clock times not reported.",
+   "Day-3 trough placed before the hour-48 dose; that dose given as 1.5 g and q8h started 8 h later (hour 56).",
+   "Day-6 trough placed at hour 119.9, before haemodialysis began on day 6 (order of HD vs sample not stated). Window ends there: HD from day 6.",
+   "Infusion 1.5 h (1 h per 1 g).",
+   "Weight 90 kg is the pre-admission weight (BMI 31.9); 10 kg gain occurred during AKI.",
+   "Ward setting assumed (not stated). CRP reported as 28.8 in Table 1 as mg/dL (text says mg/L)."
+  ]
+ },
+ {
+  "id": "ext05",
+  "source": "Barcelo-Vidal J, Rodriguez-Garcia E, Grau S. Extremely high levels of vancomycin can cause severe renal toxicity. Infect Drug Resist. 2018;11:1027-1030. doi:10.2147/IDR.S171669",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6071627/",
+  "license_or_access": "CC BY-NC 3.0 (Dove Medical Press, PMC)",
+  "setting": "ward",
+  "age": 46,
+  "female": 0,
+  "weight": 85.0,
+  "height": 182,
+  "icu": 0,
+  "scr_prior": 1.2,
+  "scr": [
+   [
+    0,
+    1.4
+   ],
+   [
+    120,
+    3.05
+   ],
+   [
+    144,
+    5.35
+   ],
+   [
+    168,
+    5.75
+   ],
+   [
+    192,
+    6.8
+   ],
+   [
+    216,
+    7.7
+   ],
+   [
+    240,
+    8.65
+   ],
+   [
+    264,
+    9.35
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    8,
+    1.0,
+    1000
+   ],
+   [
+    16,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    32,
+    1.0,
+    1000
+   ],
+   [
+    40,
+    1.0,
+    1000
+   ],
+   [
+    48,
+    1.0,
+    1000
+   ],
+   [
+    56,
+    1.0,
+    1000
+   ],
+   [
+    64,
+    1.0,
+    1000
+   ],
+   [
+    72,
+    1.0,
+    1000
+   ],
+   [
+    80,
+    1.0,
+    1000
+   ],
+   [
+    88,
+    1.0,
+    1000
+   ],
+   [
+    96,
+    1.0,
+    1000
+   ],
+   [
+    104,
+    1.0,
+    1000
+   ],
+   [
+    112,
+    1.0,
+    1000
+   ],
+   [
+    120,
+    1.0,
+    1000
+   ]
+  ],
+  "levels": [
+   [
+    119.9,
+    63.6,
+    "trough"
+   ],
+   [
+    122.0,
+    77.11,
+    "peak"
+   ],
+   [
+    146.0,
+    61.53,
+    "random"
+   ],
+   [
+    264.0,
+    40.5,
+    "random"
+   ]
+  ],
+  "labs": {},
+  "dx": {
+   "chf": 0,
+   "diabetes": null,
+   "ckd": 0,
+   "cirrhosis": null,
+   "sepsis": null,
+   "surgical": 1
+  },
+  "infection": "Suspected post-neurosurgical meningitis/ventriculitis (culture-negative) after cerebellar haematoma evacuation and subdural collection surgery",
+  "mrsa": null,
+  "nephrotoxins": [
+   "ceftazidime 2 g q8h",
+   "earlier courses of piperacillin-tazobactam, meropenem, linezolid",
+   "prior multifactorial AKI (SCr 1.96) on first admission"
+  ],
+  "outcome": "AKIN-3 AKI after 5 days (SCr 1.2 -> 3.05 -> ~10 mg/dL). Peak 77.1 / trough 63.6 mg/L; t1/2 up to 94.7 h. Intermittent HD from day 12 for 17 days; biopsy ATIN + ATN; complete renal recovery; level undetectable day 34.",
+  "clinician_actions": "Vancomycin stopped immediately after the first (day-5) peak/trough result; serial TDM thereafter.",
+  "assumptions": [
+   "Hour 0 = first 1 g dose; q8h, 1 h infusion assumed; 16 doses through hour 120 (the dose associated with the peak is assumed to be the last).",
+   "Day-5 trough placed at 119.9 h (pre-dose) and peak 1 h after the end of that infusion (sampling times not reported).",
+   "'26 hours after the last vancomycin dose' = 26 h after the start of the hour-120 dose.",
+   "Level at hour 264 (~40.5 mg/L) and SCr values on days 0 and 6-11 were DIGITISED from Figure 1 (approx. +/-0.3 mg/dL, +/-2 mg/L); day-5 SCr 3.05 from text. Figure day 0 SCr ~1.4 vs text 'SCr 1.2' (used as scr_prior).",
+   "Window ends before haemodialysis started (day 12, hour 288).",
+   "Height 182 cm derived from weight 85 kg and BMI 25.66.",
+   "Setting: neurosurgery ward at vancomycin start (ICU earlier in admission)."
+  ]
+ },
+ {
+  "id": "ext06",
+  "source": "Jones TE, Vasileff H, Hewton C. Should monitoring of vancomycin be delayed? A case of likely nephrotoxicity occasioned by morbid obesity and minimal monitoring. Br J Clin Pharmacol. 2012;74(6):1063-1065. doi:10.1111/j.1365-2125.2011.04006.x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522820/",
+  "license_or_access": "Free full text in PMC (publisher copyright, British Pharmacological Society); numbers only extracted",
+  "setting": "ward",
+  "age": 54,
+  "female": 1,
+  "weight": 150.0,
+  "height": null,
+  "icu": 0,
+  "scr_prior": 0.735,
+  "scr": [
+   [
+    0,
+    0.735
+   ],
+   [
+    216,
+    1.369
+   ],
+   [
+    240,
+    1.957
+   ],
+   [
+    360,
+    2.851
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    2.0,
+    2000
+   ],
+   [
+    12,
+    2.0,
+    2000
+   ],
+   [
+    24,
+    2.0,
+    2000
+   ],
+   [
+    36,
+    2.0,
+    2000
+   ],
+   [
+    48,
+    2.0,
+    2000
+   ],
+   [
+    96,
+    2.0,
+    2000
+   ],
+   [
+    108,
+    2.0,
+    2000
+   ],
+   [
+    120,
+    2.0,
+    2000
+   ],
+   [
+    132,
+    2.0,
+    2000
+   ],
+   [
+    144,
+    2.0,
+    2000
+   ],
+   [
+    156,
+    2.0,
+    2000
+   ],
+   [
+    168,
+    2.0,
+    2000
+   ],
+   [
+    180,
+    2.0,
+    2000
+   ],
+   [
+    192,
+    2.0,
+    2000
+   ],
+   [
+    204,
+    2.0,
+    2000
+   ],
+   [
+    216,
+    2.0,
+    2000
+   ],
+   [
+    228,
+    2.0,
+    2000
+   ]
+  ],
+  "levels": [
+   [
+    11.0,
+    14.2,
+    "random"
+   ],
+   [
+    255.0,
+    54.8,
+    "random"
+   ],
+   [
+    279.0,
+    46.2,
+    "random"
+   ],
+   [
+    327.0,
+    29.6,
+    "random"
+   ]
+  ],
+  "labs": {
+   "crp_mg_L": [
+    [
+     0,
+     200
+    ]
+   ],
+   "hemoglobin": [
+    [
+     0,
+     10.3
+    ]
+   ]
+  },
+  "dx": {
+   "chf": null,
+   "diabetes": null,
+   "ckd": 0,
+   "cirrhosis": null,
+   "sepsis": null,
+   "surgical": 0
+  },
+  "infection": "Fever (38 C, CRP 200) with ulcerated leg and rectus sheath haematoma; history of MRSA; vancomycin sole antibiotic",
+  "mrsa": null,
+  "nephrotoxins": [
+   "iodinated contrast (iopromide 100 mL) at presentation",
+   "furosemide",
+   "verapamil, digoxin, warfarin, prednisolone, hydroxychloroquine"
+  ],
+  "outcome": "AKI: SCr 65 -> 121 (day 9) -> 173 (day 10) -> peak 252 umol/L (day 15); not back to baseline at 6 months. Levels 46-55 mg/L 1-2 days after the last dose.",
+  "clinician_actions": "2 g q12h (15 mg/kg ABW protocol), only one early level; stopped on day 10 when creatinine rose. Hospital protocol later changed to monitor on day 3.",
+  "assumptions": [
+   "17 doses of 2 g over days 0-10 with 36 h missed (no IV access): modelled as a q12h grid of 20 slots (hours 0-228) with 3 consecutive slots omitted (hours 60, 72, 84). Which slots were missed was estimated from the dosing bar in Figure 1 (gap ~day 3-4.5); +/-12 h uncertainty.",
+   "Infusion 2 h (1 h per 1 g). Weight 'approximately 150 kg'.",
+   "Level '11 h after the first dose' = 11 h after start; post-treatment levels timed from the start of the last dose (hour 228).",
+   "SCr taken from the text (day 0, 9, 10, 15); Figure 1 plots ~120 umol/L at day 10 and ~172 at day 12, i.e. the text and figure disagree by 1-2 days.",
+   "Ward setting assumed (not stated)."
+  ]
+ },
+ {
+  "id": "ext07",
+  "source": "Abuhasna S, Al Jundi AH. Therapeutic drug monitoring of vancomycin in an obese patient with renal insufficiency. J Anaesthesiol Clin Pharmacol. 2011;27(4):531-533. doi:10.4103/0970-9185.86601",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3214562/",
+  "license_or_access": "CC BY-NC-SA 3.0 (PMC)",
+  "setting": "ICU",
+  "age": 47,
+  "female": 0,
+  "weight": 158.0,
+  "height": 173,
+  "icu": 1,
+  "scr_prior": 0.984,
+  "scr": [
+   [
+    120,
+    2.115
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    3.0,
+    1500
+   ],
+   [
+    12,
+    3.0,
+    1500
+   ],
+   [
+    24,
+    3.0,
+    1500
+   ],
+   [
+    36,
+    3.0,
+    1500
+   ],
+   [
+    48,
+    3.0,
+    1500
+   ],
+   [
+    60,
+    3.0,
+    1500
+   ],
+   [
+    72,
+    3.0,
+    1500
+   ],
+   [
+    84,
+    3.0,
+    1500
+   ],
+   [
+    96,
+    3.0,
+    1500
+   ],
+   [
+    108,
+    3.0,
+    1500
+   ],
+   [
+    120,
+    3.0,
+    1500
+   ],
+   [
+    144,
+    3.0,
+    1500
+   ],
+   [
+    168,
+    3.0,
+    1500
+   ],
+   [
+    192,
+    3.0,
+    1500
+   ],
+   [
+    216,
+    3.0,
+    1500
+   ],
+   [
+    240,
+    3.0,
+    1500
+   ],
+   [
+    264,
+    3.0,
+    1500
+   ],
+   [
+    288,
+    3.0,
+    1500
+   ],
+   [
+    312,
+    3.0,
+    1500
+   ]
+  ],
+  "levels": [
+   [
+    119.9,
+    24.8,
+    "trough"
+   ],
+   [
+    123.0,
+    32.4,
+    "peak"
+   ],
+   [
+    315.0,
+    22.7,
+    "peak"
+   ]
+  ],
+  "labs": {},
+  "dx": {
+   "chf": null,
+   "diabetes": 1,
+   "ckd": 0,
+   "cirrhosis": null,
+   "sepsis": 1,
+   "surgical": 1
+  },
+  "infection": "Anastomotic leak after laparoscopic sleeve gastrectomy -> peritonitis, sepsis; sputum coagulase-negative staphylococci",
+  "mrsa": null,
+  "nephrotoxins": [
+   "meropenem",
+   "tigecycline"
+  ],
+  "outcome": "AKI (SCr 87 -> 187 umol/L). Day-6 peak 32.4 / trough 24.8 mg/L on 1.5 g q12h; peak 22.7 mg/L one week after change to q24h. Clinical outcome not reported.",
+  "clinician_actions": "Sawchuk-Zaske calculation (k 0.0297/h, V 148 L) -> 1.5 g q12h reduced to 1.5 g q24h (2.5 g q36h was also calculated).",
+  "assumptions": [
+   "Hour 0 = first dose; 1.5 g q12h over 3 h (stated) to hour 120; regimen change assumed at hour 144 (first q24h dose), 3 h infusion assumed for q24h doses.",
+   "Day-6 trough placed before the hour-120 dose and peak at end of that infusion (source: peak 'directly after the infusion ended').",
+   "'7 days after the new regimen' peak placed at end of the hour-312 infusion.",
+   "SCr 187 umol/L time not reported - placed at hour 120 (first TDM); this is a MAJOR assumption. Only baseline and one AKI value available."
+  ]
+ },
+ {
+  "id": "ext08",
+  "source": "Date J, Takeno T, Watanabe S, Oda A. Antimicrobial therapy using vancomycin and therapeutic drug monitoring (TDM) in patient with bacteremia caused by Arthrobacter woluwensis: a case report. J Pharm Health Care Sci. 2025;11:23. doi:10.1186/s40780-025-00430-9",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11927355/",
+  "license_or_access": "CC BY 4.0 (BMC, PMC)",
+  "setting": "ward",
+  "age": 89,
+  "female": 0,
+  "weight": 36.5,
+  "height": null,
+  "icu": 0,
+  "scr_prior": null,
+  "scr": [
+   [
+    0,
+    0.54
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    12,
+    1.0,
+    500
+   ],
+   [
+    24,
+    1.0,
+    500
+   ],
+   [
+    36,
+    1.0,
+    500
+   ],
+   [
+    48,
+    1.0,
+    500
+   ],
+   [
+    60,
+    1.0,
+    500
+   ],
+   [
+    72,
+    1.0,
+    500
+   ],
+   [
+    84,
+    1.25,
+    1250
+   ],
+   [
+    108,
+    1.25,
+    1250
+   ],
+   [
+    132,
+    1.25,
+    1250
+   ],
+   [
+    156,
+    1.25,
+    1250
+   ]
+  ],
+  "levels": [
+   [
+    71.9,
+    11.4,
+    "trough"
+   ],
+   [
+    74.0,
+    18.4,
+    "peak"
+   ],
+   [
+    155.9,
+    13.4,
+    "trough"
+   ],
+   [
+    158.25,
+    32.7,
+    "peak"
+   ]
+  ],
+  "labs": {
+   "wbc": [
+    [
+     -24,
+     10.28
+    ]
+   ],
+   "crp_mg_L": [
+    [
+     -24,
+     16.1
+    ]
+   ]
+  },
+  "dx": {
+   "chf": 0,
+   "diabetes": 0,
+   "ckd": 0,
+   "cirrhosis": 0,
+   "sepsis": 1,
+   "surgical": 0
+  },
+  "infection": "Catheter-related bloodstream infection, Arthrobacter woluwensis (vancomycin MIC 2); advanced oesophageal cancer, malnutrition",
+  "mrsa": false,
+  "nephrotoxins": [
+   "sulbactam-ampicillin before vancomycin"
+  ],
+  "outcome": "Bayesian AUC 356 on 500 mg q12h, 472 on 1250 mg q24h; fever resolved; 14 days total; no renal dysfunction; cured.",
+  "clinician_actions": "AUC 356 (<400 target) on day 22 -> increased to 1250 mg q24h (predicted AUC 445); day-25 AUC 472 -> continued.",
+  "assumptions": [
+   "Hour 0 = 1000 mg load on hospital day 19 (start time not reported); 500 mg q12h from hour 12, 1 h infusions (stated).",
+   "Day-22 samples: trough before the hour-72 dose, peak 1 h after end of that infusion (sampling rule stated in paper).",
+   "Switch to 1250 mg q24h assumed at the next q12h slot (hour 84); 1.25 h infusion assumed (not stated). If the switch was at hour 96 the day-25 samples would be 12 h earlier.",
+   "Weight is an 'estimated weight'. Height not reported. Ward setting assumed.",
+   "WBC and CRP from hospital day 18 (hour -24)."
+  ]
+ },
+ {
+  "id": "ext09",
+  "source": "Nakazono K, et al. A higher area under the concentration-time curve/minimum inhibitory concentration target as a potential prognostic factor for vancomycin treatment of methicillin-resistant Staphylococcus aureus meningitis: A case report. IDCases. 2024;37:e02035. doi:10.1016/j.idcr.2024.e02035",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11326916/",
+  "license_or_access": "CC BY-NC-ND 4.0 (IDCases, PMC); numbers only extracted",
+  "setting": "ICU",
+  "age": 61,
+  "female": 1,
+  "weight": 42.0,
+  "height": 145,
+  "icu": 1,
+  "scr_prior": null,
+  "scr": [
+   [
+    0,
+    0.42
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    12,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    36,
+    1.0,
+    1000
+   ],
+   [
+    44,
+    1.0,
+    1000
+   ],
+   [
+    52,
+    1.0,
+    1000
+   ],
+   [
+    60,
+    1.0,
+    1000
+   ],
+   [
+    68,
+    1.0,
+    1000
+   ],
+   [
+    76,
+    1.0,
+    1000
+   ],
+   [
+    84,
+    1.0,
+    1000
+   ],
+   [
+    92,
+    1.0,
+    1000
+   ],
+   [
+    100,
+    1.0,
+    1000
+   ],
+   [
+    108,
+    1.0,
+    1000
+   ],
+   [
+    116,
+    1.0,
+    1000
+   ],
+   [
+    124,
+    1.0,
+    1000
+   ],
+   [
+    132,
+    1.0,
+    1000
+   ],
+   [
+    140,
+    1.0,
+    1000
+   ],
+   [
+    148,
+    1.0,
+    1000
+   ],
+   [
+    156,
+    1.0,
+    1000
+   ],
+   [
+    164,
+    1.0,
+    1000
+   ],
+   [
+    172,
+    1.25,
+    1250
+   ],
+   [
+    180,
+    1.25,
+    1250
+   ],
+   [
+    188,
+    1.25,
+    1250
+   ],
+   [
+    196,
+    1.25,
+    1250
+   ],
+   [
+    204,
+    1.25,
+    1250
+   ],
+   [
+    212,
+    1.25,
+    1250
+   ],
+   [
+    220,
+    1.25,
+    1250
+   ],
+   [
+    228,
+    1.25,
+    1250
+   ],
+   [
+    236,
+    1.25,
+    1250
+   ],
+   [
+    244,
+    1.25,
+    1250
+   ],
+   [
+    252,
+    1.25,
+    1250
+   ],
+   [
+    260,
+    1.25,
+    1250
+   ],
+   [
+    268,
+    1.25,
+    1250
+   ],
+   [
+    276,
+    1.25,
+    1250
+   ],
+   [
+    284,
+    1.25,
+    1250
+   ],
+   [
+    292,
+    1.25,
+    1250
+   ],
+   [
+    300,
+    1.25,
+    1250
+   ],
+   [
+    308,
+    1.25,
+    1250
+   ],
+   [
+    316,
+    1.25,
+    1250
+   ],
+   [
+    324,
+    1.25,
+    1250
+   ],
+   [
+    332,
+    1.25,
+    1250
+   ],
+   [
+    340,
+    1.25,
+    1250
+   ],
+   [
+    348,
+    1.25,
+    1250
+   ],
+   [
+    356,
+    1.25,
+    1250
+   ],
+   [
+    364,
+    1.25,
+    1250
+   ],
+   [
+    372,
+    1.25,
+    1250
+   ],
+   [
+    380,
+    1.25,
+    1250
+   ],
+   [
+    388,
+    1.25,
+    1250
+   ],
+   [
+    396,
+    1.25,
+    1250
+   ],
+   [
+    404,
+    1.25,
+    1250
+   ],
+   [
+    412,
+    1.25,
+    1250
+   ],
+   [
+    420,
+    1.25,
+    1250
+   ],
+   [
+    428,
+    1.25,
+    1250
+   ],
+   [
+    436,
+    1.25,
+    1250
+   ],
+   [
+    444,
+    1.25,
+    1250
+   ],
+   [
+    452,
+    1.25,
+    1250
+   ],
+   [
+    460,
+    1.25,
+    1250
+   ],
+   [
+    468,
+    1.25,
+    1250
+   ],
+   [
+    476,
+    1.25,
+    1250
+   ],
+   [
+    484,
+    1.0,
+    1000
+   ],
+   [
+    492,
+    1.0,
+    1000
+   ],
+   [
+    500,
+    1.0,
+    1000
+   ],
+   [
+    508,
+    1.0,
+    1000
+   ],
+   [
+    516,
+    1.0,
+    1000
+   ],
+   [
+    524,
+    1.0,
+    1000
+   ],
+   [
+    532,
+    1.0,
+    1000
+   ],
+   [
+    540,
+    1.0,
+    1000
+   ],
+   [
+    548,
+    1.0,
+    1000
+   ],
+   [
+    556,
+    1.0,
+    1000
+   ],
+   [
+    564,
+    1.0,
+    1000
+   ],
+   [
+    572,
+    1.0,
+    1000
+   ],
+   [
+    580,
+    1.0,
+    1000
+   ],
+   [
+    588,
+    1.0,
+    1000
+   ],
+   [
+    596,
+    1.0,
+    1000
+   ],
+   [
+    604,
+    1.0,
+    1000
+   ],
+   [
+    612,
+    1.0,
+    1000
+   ],
+   [
+    620,
+    1.0,
+    1000
+   ],
+   [
+    628,
+    1.0,
+    1000
+   ],
+   [
+    636,
+    1.0,
+    1000
+   ],
+   [
+    644,
+    1.0,
+    1000
+   ],
+   [
+    652,
+    1.0,
+    1000
+   ],
+   [
+    660,
+    1.0,
+    1000
+   ],
+   [
+    668,
+    1.0,
+    1000
+   ],
+   [
+    676,
+    1.0,
+    1000
+   ],
+   [
+    684,
+    1.0,
+    1000
+   ],
+   [
+    692,
+    1.0,
+    1000
+   ]
+  ],
+  "levels": [
+   [
+    147.9,
+    12.0,
+    "trough"
+   ],
+   [
+    150.0,
+    23.7,
+    "peak"
+   ],
+   [
+    243.9,
+    18.6,
+    "trough"
+   ],
+   [
+    291.9,
+    16.4,
+    "trough"
+   ],
+   [
+    483.9,
+    21.7,
+    "trough"
+   ]
+  ],
+  "labs": {},
+  "dx": {
+   "chf": null,
+   "diabetes": null,
+   "ckd": 0,
+   "cirrhosis": null,
+   "sepsis": 0,
+   "surgical": 1
+  },
+  "infection": "MRSA ventriculoperitoneal-shunt meningitis after subarachnoid haemorrhage (MIC 1); EVDs",
+  "mrsa": true,
+  "nephrotoxins": [],
+  "outcome": "CSF sterile from POD 30 once AUC/MIC ~600-700; no AKI throughout; vancomycin stopped POD 47 for drug eruption; no relapse at 12 months.",
+  "clinician_actions": "1 g q12h -> 1 g q8h (before POD 24) -> 1.25 g q8h on POD 25 for persistent positive CSF (AUC/MIC 515) -> 1 g q8h on POD 38 for trough 21.7 / AUC/MIC 720.",
+  "assumptions": [
+   "Hour 0 = first dose on POD 18 (vancomycin started the day after the POD-17 culture, per text; Figure 1 bar starts ~POD 17.3).",
+   "Date of switch from q12h to q8h not stated in text; Figure 1 bar suggests ~POD 19.7 -> modelled as 4 doses q12h then q8h from hour 44.",
+   "1.25 g q8h from hour 172 (POD 25) and 1 g q8h from hour 484 (POD 38); stopped after hour 692 (POD 47).",
+   "Infusion 1 h per 1 g. Sampling day POD d -> trough 0.1 h before the q8h dose at (d-18)*24+4 h; peak 1 h after end of infusion (paper's wording of sampling times is garbled).",
+   "Only levels stated in the text are used; Figure 1 shows ~9 more troughs/peaks that were not digitised.",
+   "SCr only reported once (0.42 mg/dL at start); 'no AKI' throughout."
+  ]
+ },
+ {
+  "id": "ext10",
+  "source": "RxKinetics. 'Vancomycin fiasco' (clinical case from the author's files). rxkinetics.com, undated web page.",
+  "url": "https://www.rxkinetics.com/vanfiasco.html",
+  "license_or_access": "Public web page, no licence or author stated; not peer reviewed; numbers only extracted",
+  "setting": "ward",
+  "age": 86,
+  "female": 1,
+  "weight": 64.3,
+  "height": 165,
+  "icu": 0,
+  "scr_prior": null,
+  "scr": [
+   [
+    0,
+    0.9
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    12,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    36,
+    1.0,
+    1000
+   ],
+   [
+    48,
+    1.0,
+    1000
+   ],
+   [
+    60,
+    1.0,
+    1000
+   ],
+   [
+    72,
+    1.0,
+    1000
+   ],
+   [
+    84,
+    1.0,
+    1000
+   ],
+   [
+    96,
+    1.0,
+    1000
+   ],
+   [
+    108,
+    1.0,
+    1000
+   ],
+   [
+    120,
+    1.0,
+    1000
+   ],
+   [
+    132,
+    1.0,
+    1000
+   ],
+   [
+    144,
+    0.5,
+    500
+   ],
+   [
+    156,
+    0.5,
+    500
+   ],
+   [
+    168,
+    0.5,
+    500
+   ],
+   [
+    180,
+    0.5,
+    500
+   ],
+   [
+    192,
+    0.5,
+    500
+   ],
+   [
+    216,
+    0.5,
+    500
+   ],
+   [
+    240,
+    0.5,
+    500
+   ],
+   [
+    264,
+    0.5,
+    500
+   ],
+   [
+    288,
+    0.5,
+    500
+   ],
+   [
+    312,
+    0.5,
+    500
+   ],
+   [
+    336,
+    0.5,
+    500
+   ],
+   [
+    360,
+    0.5,
+    500
+   ],
+   [
+    384,
+    0.5,
+    500
+   ],
+   [
+    408,
+    1.0,
+    1000
+   ],
+   [
+    432,
+    1.0,
+    1000
+   ],
+   [
+    456,
+    1.0,
+    1000
+   ],
+   [
+    480,
+    1.0,
+    1000
+   ],
+   [
+    504,
+    1.0,
+    1000
+   ],
+   [
+    528,
+    1.0,
+    1000
+   ],
+   [
+    546,
+    1.0,
+    1000
+   ],
+   [
+    564,
+    1.0,
+    1000
+   ],
+   [
+    582,
+    1.0,
+    1000
+   ],
+   [
+    600,
+    1.0,
+    1000
+   ],
+   [
+    618,
+    1.0,
+    1000
+   ],
+   [
+    636,
+    1.0,
+    1000
+   ],
+   [
+    654,
+    1.0,
+    1000
+   ],
+   [
+    672,
+    1.0,
+    1000
+   ],
+   [
+    690,
+    1.0,
+    1000
+   ],
+   [
+    708,
+    1.0,
+    1000
+   ],
+   [
+    726,
+    1.0,
+    1000
+   ],
+   [
+    744,
+    1.0,
+    1000
+   ]
+  ],
+  "levels": [
+   [
+    119.9,
+    29.7,
+    "trough"
+   ],
+   [
+    122.0,
+    44.1,
+    "peak"
+   ],
+   [
+    191.9,
+    22.6,
+    "trough"
+   ],
+   [
+    193.5,
+    28.1,
+    "peak"
+   ],
+   [
+    287.9,
+    9.8,
+    "trough"
+   ],
+   [
+    289.5,
+    17.4,
+    "peak"
+   ],
+   [
+    383.9,
+    7.8,
+    "trough"
+   ],
+   [
+    385.5,
+    15.6,
+    "peak"
+   ],
+   [
+    503.9,
+    3.1,
+    "trough"
+   ],
+   [
+    506.0,
+    13.5,
+    "peak"
+   ],
+   [
+    635.9,
+    15.6,
+    "trough"
+   ],
+   [
+    638.0,
+    28.0,
+    "peak"
+   ],
+   [
+    743.9,
+    17.7,
+    "trough"
+   ],
+   [
+    746.0,
+    33.1,
+    "peak"
+   ]
+  ],
+  "labs": {},
+  "dx": {
+   "chf": null,
+   "diabetes": null,
+   "ckd": null,
+   "cirrhosis": null,
+   "sepsis": 0,
+   "surgical": 0
+  },
+  "infection": "Staphylococcal prosthetic knee infection (nursing-home resident)",
+  "mrsa": null,
+  "nephrotoxins": [],
+  "outcome": "Month-long course with 7 peak/trough pairs: initial accumulation (trough 29.7 on 1 g q12h), then over-correction (trough 3.1 on 1 g q24h), then 1 g q18h. Clinical outcome not stated.",
+  "clinician_actions": "1 g q12h (11/24) -> 500 mg q12h (11/30) -> 500 mg q24h (12/2) -> 1 g q24h (12/10) -> 1 g q18h (12/16), each after a peak/trough pair.",
+  "assumptions": [
+   "Only date ranges for each regimen are given (11/24-12/25); hour 0 = 11/24 08:00, q12h doses 08:00/20:00, q24h doses 08:00; each new regimen starts at the next 08:00 dose on the change date; q18h starts 12/16 08:00 (24 h after the last q24h dose).",
+   "12/10 morning dose assumed still 500 mg (peak-trough rise 7.8 mg/L matches the earlier 500 mg rise); 1 g q24h from 12/11 08:00.",
+   "On each sampling date: trough 0.1 h before the dose falling on that date, peak 1 h after the end of infusion (sampling times not given). With q18h, the 12/20 dose falls at 20:00 (hour 636).",
+   "Infusion 1 h per 1 g (500 mg = 0.5 h). Level units not stated; assumed mg/L.",
+   "Single SCr 0.9 mg/dL (date not given) placed at hour 0. Ward/nursing-home setting.",
+   "Source is an unauthored vendor web page described as a real patient; treat as lowest-confidence."
+  ]
+ },
+ {
+  "id": "ext11",
+  "source": "Alomair SM, Al Sulaiman K, Khayyat T, Wali H, Bosaeed M. Successful treatment of methicillin-resistant Staphylococcus aureus osteomyelitis and persistent bacteremia using adjunctive ceftaroline fosamil to vancomycin: A case report. IDCases. 2025;42:e02437. doi:10.1016/j.idcr.2025.e02437",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12704323/",
+  "license_or_access": "CC BY-NC-ND 4.0 (IDCases, PMC); numbers only extracted",
+  "setting": "ICU",
+  "age": 47,
+  "female": 0,
+  "weight": 53.2,
+  "height": null,
+  "icu": 1,
+  "scr_prior": null,
+  "scr": [
+   [
+    0,
+    3.382
+   ],
+   [
+    24,
+    1.663
+   ],
+   [
+    48,
+    1.052
+   ],
+   [
+    72,
+    0.826
+   ],
+   [
+    96,
+    0.667
+   ],
+   [
+    120,
+    0.509
+   ],
+   [
+    144,
+    0.396
+   ],
+   [
+    168,
+    0.385
+   ],
+   [
+    192,
+    0.328
+   ],
+   [
+    216,
+    0.328
+   ],
+   [
+    240,
+    0.317
+   ],
+   [
+    264,
+    0.317
+   ],
+   [
+    288,
+    0.305
+   ],
+   [
+    312,
+    0.305
+   ],
+   [
+    336,
+    0.283
+   ],
+   [
+    360,
+    0.26
+   ],
+   [
+    384,
+    0.339
+   ],
+   [
+    408,
+    0.283
+   ],
+   [
+    432,
+    0.305
+   ],
+   [
+    480,
+    0.362
+   ],
+   [
+    528,
+    0.396
+   ],
+   [
+    576,
+    0.328
+   ],
+   [
+    624,
+    0.339
+   ]
+  ],
+  "doses": [
+   [
+    0,
+    1.0,
+    1000
+   ],
+   [
+    24,
+    1.0,
+    1000
+   ],
+   [
+    48,
+    1.0,
+    1000
+   ],
+   [
+    120,
+    0.5,
+    500
+   ],
+   [
+    132,
+    0.5,
+    500
+   ],
+   [
+    144,
+    0.5,
+    500
+   ],
+   [
+    156,
+    0.5,
+    500
+   ],
+   [
+    168,
+    0.5,
+    500
+   ],
+   [
+    180,
+    0.5,
+    500
+   ],
+   [
+    192,
+    0.5,
+    500
+   ],
+   [
+    204,
+    0.5,
+    500
+   ],
+   [
+    216,
+    0.5,
+    500
+   ],
+   [
+    228,
+    0.5,
+    500
+   ],
+   [
+    240,
+    0.5,
+    500
+   ],
+   [
+    252,
+    0.5,
+    500
+   ],
+   [
+    264,
+    0.5,
+    500
+   ],
+   [
+    276,
+    0.5,
+    500
+   ],
+   [
+    288,
+    0.75,
+    750
+   ],
+   [
+    300,
+    0.75,
+    750
+   ],
+   [
+    312,
+    0.75,
+    750
+   ],
+   [
+    324,
+    0.75,
+    750
+   ],
+   [
+    336,
+    1.0,
+    1000
+   ],
+   [
+    348,
+    1.0,
+    1000
+   ],
+   [
+    360,
+    0.75,
+    750
+   ],
+   [
+    372,
+    0.75,
+    750
+   ],
+   [
+    384,
+    0.75,
+    750
+   ],
+   [
+    396,
+    0.75,
+    750
+   ],
+   [
+    408,
+    0.75,
+    750
+   ],
+   [
+    420,
+    0.75,
+    750
+   ],
+   [
+    432,
+    0.75,
+    750
+   ],
+   [
+    444,
+    0.75,
+    750
+   ],
+   [
+    456,
+    0.75,
+    750
+   ],
+   [
+    468,
+    0.75,
+    750
+   ],
+   [
+    480,
+    0.75,
+    750
+   ],
+   [
+    492,
+    0.75,
+    750
+   ],
+   [
+    504,
+    0.5,
+    500
+   ],
+   [
+    516,
+    0.5,
+    500
+   ],
+   [
+    528,
+    0.5,
+    500
+   ],
+   [
+    540,
+    0.5,
+    500
+   ],
+   [
+    552,
+    0.5,
+    500
+   ],
+   [
+    564,
+    0.5,
+    500
+   ],
+   [
+    576,
+    0.5,
+    500
+   ],
+   [
+    588,
+    0.5,
+    500
+   ],
+   [
+    600,
+    0.5,
+    500
+   ],
+   [
+    612,
+    0.5,
+    500
+   ],
+   [
+    624,
+    0.5,
+    500
+   ],
+   [
+    636,
+    0.5,
+    500
+   ]
+  ],
+  "levels": [
+   [
+    71.5,
+    29.0,
+    "trough"
+   ],
+   [
+    96.0,
+    19.9,
+    "random"
+   ],
+   [
+    119.5,
+    11.3,
+    "random"
+   ],
+   [
+    143.5,
+    16.5,
+    "trough"
+   ],
+   [
+    191.5,
+    14.6,
+    "trough"
+   ],
+   [
+    215.5,
+    15.1,
+    "trough"
+   ],
+   [
+    287.5,
+    10.1,
+    "trough"
+   ],
+   [
+    335.5,
+    10.7,
+    "trough"
+   ],
+   [
+    359.5,
+    20.7,
+    "trough"
+   ],
+   [
+    407.5,
+    19.6,
+    "trough"
+   ],
+   [
+    455.5,
+    18.8,
+    "trough"
+   ],
+   [
+    503.5,
+    22.3,
+    "trough"
+   ],
+   [
+    551.5,
+    14.8,
+    "trough"
+   ],
+   [
+    647.5,
+    50.1,
+    "trough"
+   ]
+  ],
+  "labs": {
+   "wbc": [
+    [
+     0,
+     25.2
+    ],
+    [
+     24,
+     25.4
+    ],
+    [
+     48,
+     26.4
+    ],
+    [
+     72,
+     22.7
+    ],
+    [
+     96,
+     25.7
+    ],
+    [
+     120,
+     28.4
+    ],
+    [
+     144,
+     29.1
+    ],
+    [
+     168,
+     25.7
+    ],
+    [
+     192,
+     21.5
+    ],
+    [
+     216,
+     32.0
+    ],
+    [
+     240,
+     22.6
+    ],
+    [
+     264,
+     17.0
+    ],
+    [
+     288,
+     8.86
+    ],
+    [
+     312,
+     3.56
+    ],
+    [
+     336,
+     3.58
+    ],
+    [
+     360,
+     3.84
+    ],
+    [
+     384,
+     2.99
+    ],
+    [
+     432,
+     4.74
+    ],
+    [
+     480,
+     7.54
+    ],
+    [
+     528,
+     6.88
+    ],
+    [
+     576,
+     7.85
+    ],
+    [
+     624,
+     10.1
+    ]
+   ],
+   "crp_mg_L": [
+    [
+     0,
+     243.2
+    ],
+    [
+     216,
+     162.5
+    ],
+    [
+     288,
+     140.1
+    ],
+    [
+     336,
+     108.7
+    ],
+    [
+     408,
+     88.7
+    ],
+    [
+     480,
+     190.6
+    ],
+    [
+     576,
+     137
+    ],
+    [
+     624,
+     144.4
+    ]
+   ]
+  },
+  "dx": {
+   "chf": 1,
+   "diabetes": 1,
+   "ckd": null,
+   "cirrhosis": 0,
+   "sepsis": 1,
+   "surgical": 0
+  },
+  "infection": "Septic shock; MRSA bacteraemia (persistent to day 15) with pelvic osteomyelitis from infected pressure ulcers; Proteus bacteraemia, Pseudomonas UTI",
+  "mrsa": true,
+  "nephrotoxins": [
+   "meropenem",
+   "vasopressors",
+   "tigecycline",
+   "piperacillin-tazobactam from day 13",
+   "ceftaroline days 18-33"
+  ],
+  "outcome": "Admission AKI (SCr 299 umol/L) resolved within a week to very low SCr (23-35 umol/L; eGFR 250-400 by formula, bedbound/low muscle mass). Levels repeatedly sub-target; MRSA cleared within 24 h of adding ceftaroline (day 19). New Pseudomonas bacteraemia day 32; died day 42 of cardiovascular complications.",
+  "clinician_actions": "1 g q24h (AKI) -> held days 4-5 after trough 29 mg/L -> 500 mg q12h -> 750 -> 1000 -> 750 -> 500 mg q12h titrated to troughs 15-20 mg/L by ICU pharmacists; 500 q24h after the day-28 level of 50 mg/L.",
+  "assumptions": [
+   "Weight not stated; 53.2 kg derived from the reported mg/kg (1000 mg = 18.8 mg/kg; 750 = 14.1; 500 = 9.4).",
+   "Levels reported in umol/L; converted to mg/L x1.4493 (MW 1449.3; paper's own target 10-14 umol/L = 15-20 ug/mL).",
+   "Serum creatinine labelled 'mmol/L' in the paper is clearly umol/L (ref 65.4-119.3); converted /88.4.",
+   "Table gives the regimen 'before' and 'after' each level by day only. Hour 0 = first dose day 1 09:00; q24h at 09:00, q12h at 09:00/21:00; correct-time levels drawn 30 min before the 09:00 dose; each new regimen starts at the 09:00 dose on the level day.",
+   "Day 1 1 g dose assumed at hour 0 (no loading dose reported). Days 4-5 held per table.",
+   "Random levels on days 5 and 6 (no drug being given) placed at ~09:00; random levels on days 2 and 23 (during dosing, time unknown) EXCLUDED.",
+   "Day-28 level 34.6 umol/L (50 mg/L) followed by 4.2 umol/L two days later is pharmacokinetically implausible on 500 mg q12h - possibly a mistimed/contaminated sample; kept because clinicians acted on it. Window truncated at day 28 (later dosing in the table is internally inconsistent).",
+   "Infusion 1 h per 1 g. SCr/WBC/CRP placed at the start of each day."
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+[
+  {"id": "fm_real", "name": "FM flow matching (MIMIC-IV-trained, seed 0)", "kind": "run",
+   "dir": "<DATA_DIR>/runs_v2/real_main_s0", "cov": "real"},
+  {"id": "sde2_real", "name": "SDE2 stable + variable volatility (MIMIC-IV-trained, seed 0)", "kind": "run",
+   "dir": "<DATA_DIR>/runs_v2/real_sde2_s0", "cov": "real"},
+  {"id": "sde_real", "name": "SDE one volatility (MIMIC-IV-trained, seed 0)", "kind": "run",
+   "dir": "<DATA_DIR>/runs_v2/real_sde_s0", "cov": "real"}
+]

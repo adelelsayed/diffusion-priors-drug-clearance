@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score-PK dosing explorer (research prototype)</title>
+<style>
+:root{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--ink:#0b0b0b;--ink2:#52514e;--grid:#ebe9e3;--surf:#fcfcfb;--page:#f9f9f7;--line:#dedcd6}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--page)}
+header{padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}.warn{color:#8a5a00;background:#fff6e5;border:1px solid #f1d9a6;border-radius:6px;padding:2px 8px;font-size:12.5px}
+main{display:grid;grid-template-columns:380px 1fr;gap:14px;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin:0 0 8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+input,select,textarea{font:inherit;font-size:13px;border:1px solid #c9c6be;border-radius:6px;padding:3px 6px;background:#fff}
+input[type=number]{width:84px}select{max-width:100%}textarea{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+button{font:inherit;font-size:13px;border:1px solid #b9b6ae;background:#fff;border-radius:7px;padding:5px 10px;cursor:pointer}
+button.primary{background:var(--s1);color:#fff;border-color:var(--s1)}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button.on{background:#eaf2fc;border-color:var(--s1);color:#184f95;font-weight:600}
+.muted{color:var(--ink2);font-size:12.5px}.small{font-size:12px}
+svg{width:100%;background:var(--surf);border:1px solid var(--line);border-radius:8px;display:block}
+svg text{font:11px -apple-system,'Segoe UI',sans-serif;fill:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}td,th{border:1px solid var(--line);padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
+th{background:#efeee9}td.l,th.l{text-align:left}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:4px 2px 8px}.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:18px;height:3px;display:inline-block}.swb{width:14px;height:10px;display:inline-block;opacity:.35}
+#tip{position:fixed;pointer-events:none;background:#1f1f1c;color:#f0efec;font-size:12px;padding:6px 8px;border-radius:6px;display:none;z-index:9;line-height:1.35}
+.stat{font-size:12.5px;color:var(--ink2)}.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-weight:600}
+.good{background:#e3f3e3;color:#0a6b0a}.mid{background:#fff3d6;color:#8a5a00}.bad{background:#fbe3e3;color:#a32020}
+details summary{cursor:pointer;font-weight:600;font-size:13px;margin:4px 0}
+</style></head><body>
+<header><h1>Score-PK dosing explorer</h1>
+<span class="muted">Learned clearance priors + exact PK: condition on the levels so far, then simulate any vancomycin regimen.</span>
+<span class="warn">Research prototype for a paper. Not a medical device. Not for clinical decisions.</span></header>
+<main>
+<section>
+  <div class="card"><h2>1 · Model</h2>
+    <select id="model" style="width:100%"></select>
+    <div class="muted" id="modelnote" style="margin-top:4px"></div></div>
+
+  <div class="card"><h2>2 · Patient</h2>
+    <div class="row"><select id="patient" style="flex:1"></select><button id="newpat">blank</button></div>
+    <details id="ped"><summary>Edit patient (covariates, creatinine, doses given, levels)</summary>
+      <div id="covs"></div>
+      <div class="muted">Creatinine: "hour, mg/dL" per line (hour 0 = first dose)</div><textarea id="scr" rows="4"></textarea>
+      <div class="muted">Doses already given: "start h, infusion h, mg"</div><textarea id="doses" rows="4"></textarea>
+      <div class="muted">Measured levels: "hour, mg/L"</div><textarea id="levels" rows="3"></textarea>
+      <button id="apply" style="margin-top:6px">apply edits</button></details></div>
+
+  <div class="card"><h2>3 · Now and target</h2>
+    <label>Now (h since first dose) <span><input type="range" id="now" min="1" max="300" value="48" style="width:140px"> <input type="number" id="nownum" value="48"></span></label>
+    <div class="muted">The model only sees creatinine and levels up to "now". Doses before now are kept as given; you choose what happens after.</div>
+    <label>AUC24 target (mg·h/L) <span><input type="number" id="lo" value="400"> – <input type="number" id="hi" value="600"></span></label>
+    <label>Days to evaluate after now <input type="number" id="nwin" value="3" min="1" max="7"></label></div>
+
+  <div class="card"><h2>4 · Regimen from now on</h2>
+    <div class="tabs"><button data-t="int" class="on">intermittent</button><button data-t="cont">continuous infusion</button><button data-t="cust">custom list</button></div>
+    <div id="t-int">
+      <label>Dose (mg) <input type="number" id="i_mg" value="1000" step="125"></label>
+      <label>Every (h) <input type="number" id="i_int" value="12"></label>
+      <label>Infusion time (h) <input type="number" id="i_dur" value="1.5" step="0.5"></label>
+      <label>First dose at now + (h) <input type="number" id="i_first" value="0.5" step="0.5"></label>
+      <label>Number of doses <input type="number" id="i_n" value="8"></label>
+      <label>Loading dose (mg, 0 = none) <input type="number" id="i_load" value="0" step="250"></label></div>
+    <div id="t-cont" hidden>
+      <label>Loading dose at now (mg, over 1.5 h) <input type="number" id="c_load" value="1500" step="250"></label>
+      <div class="muted">Continuous infusions are normally started with a loading dose; without one, day 1 usually stays below target. Infusion rate (mg/h) for each 24-h block after now:</div><div id="c_rates" class="row"></div></div>
+    <div id="t-cust" hidden><div class="muted">"start h, infusion h, mg" per line (start ≥ now)</div><textarea id="cust" rows="6"></textarea></div>
+    <div class="row" style="margin-top:8px"><button class="primary" id="go">Forecast this regimen</button><button id="pin">Pin for comparison</button><button id="unpin">Clear pins</button></div>
+    <details style="margin-top:8px" open><summary>Let the model plan it (aims for the middle of the AUC target)</summary>
+      <div class="row small"><button id="p_fixed">fixed dose</button><button id="p_var">variable dose sizes</button><button id="p_cont">continuous infusion</button>
+      <div class="row" style="width:100%;margin-top:4px"><span class="muted">Compare all models on:</span><select id="cmpmode"><option value="fixed">fixed dose</option><option value="variable">variable dose sizes</option><option value="continuous">continuous infusion</option><option value="forecast">the regimen in the editor</option></select><button id="cmp">Compare all models</button></div>
+      <label class="small" style="margin:0"><input type="checkbox" id="p_load"> try a loading dose</label></div>
+      <div class="muted">Uses the interval / infusion time above (intermittent) or the loading dose (continuous). The plan is written into the regimen editor so you can adjust it.</div></details>
+  </div>
+  <div class="card small muted" id="howto"><b>How it works.</b>
+    <ul style="margin:.3em 0 .2em 1.1em;padding:0">
+      <li>The model generates hundreds of possible clearance histories for this patient from covariates and creatinine.</li>
+      <li>It keeps those consistent with the levels measured so far (Bayesian importance sampling).</li>
+      <li>It pushes each one through the exact two-compartment model with your regimen.</li>
+    </ul>
+    Clearance does not depend on the dose, so changing the regimen only re-runs the physics, which takes milliseconds.</div>
+</section>
+
+<section>
+  <div class="card" id="cmpcard" hidden><h2>All models, same patient, same "now", same task</h2>
+    <div class="muted" id="cmpnote"></div><div style="overflow-x:auto"><table id="cmptab"></table></div></div>
+  <div class="card" id="ordercard" style="border:2px solid var(--s1)"><h2 id="ordertitle">Order</h2>
+    <div id="ordersum" style="font-size:15px;margin-bottom:6px"></div>
+    <details id="orderdet"><summary>Every infusion, one row each</summary><table id="ordertab"></table></details>
+    <div class="row" style="margin-top:6px"><button id="copyorder">Copy order as text</button><span class="muted" id="copied"></span></div></div>
+  <div class="card"><h2>Concentration</h2>
+    <div class="legend" id="leg1"></div><svg id="cc" viewBox="0 0 980 360"></svg>
+    <div class="stat" id="stat"></div></div>
+  <div class="card"><h2>Daily exposure (AUC over each 24 h after now)</h2>
+    <div class="row" style="align-items:flex-start;gap:12px"><svg id="auc" viewBox="0 0 420 230" style="flex:0 0 420px;width:420px"></svg>
+    <div style="flex:1;min-width:300px"><table id="wtab"></table><div class="muted" id="plannote" style="margin-top:6px"></div></div></div></div>
+  <div class="card"><h2>Clearance: what the model believes about this patient</h2>
+    <div class="legend" id="leg2"></div><svg id="cl" viewBox="0 0 980 240"></svg></div>
+</section>
+</main>
+<div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), C={s1:'#2a78d6',s2:'#eb6834',s3:'#1baf7a',s4:'#eda100',ink:'#0b0b0b',ink2:'#52514e',grid:'#ebe9e3'};
+let MODELS=[],PAT=null,RES=null,PINS=[],TAB='int',busy=false;
+const api=async(u,b)=>{const r=await fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(!r.ok)throw new Error((await r.json()).detail||r.statusText);return r.json()};
+const covSet=()=>(MODELS.find(m=>m.id==$('model').value)||{}).cov||'synthetic';
+const now=()=>+$('nownum').value, nwin=()=>Math.max(1,Math.min(7,+$('nwin').value));
+const lines=t=>t.split('\n').map(s=>s.split(/[,;\s]+/).filter(Boolean).map(Number)).filter(a=>a.length&&a.every(x=>!isNaN(x)));
+
+async function init(){
+  MODELS=await api('/api/models');
+  $('model').innerHTML=MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  $('model').onchange=loadPatients; await loadPatients();
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));
+    ['int','cont','cust'].forEach(t=>$('t-'+t).hidden=t!=TAB)});
+  $('now').oninput=()=>{$('nownum').value=$('now').value;};$('now').onchange=forecast;$('nownum').onchange=()=>{$('now').value=$('nownum').value;forecast()};
+  $('nwin').onchange=()=>{rateInputs();forecast()};['lo','hi'].forEach(i=>$(i).onchange=forecast);
+  $('go').onclick=forecast;$('pin').onclick=()=>{if(RES&&PINS.length<3){PINS.push({label:regLabel(),conc:RES.conc_q[1]});draw()}};$('unpin').onclick=()=>{PINS=[];draw()};
+  $('p_fixed').onclick=()=>planIt('fixed');$('cmp').onclick=compareAll;$('p_var').onclick=()=>planIt('variable');$('p_cont').onclick=()=>planIt('continuous');
+  $('apply').onclick=()=>{readEditor();forecast()};$('newpat').onclick=async()=>{setPatient(await api('/api/blank?cov='+covSet()));forecast()};
+  rateInputs();
+}
+async function loadPatients(){
+  const cs=covSet(); const ex=await api('/api/examples?cov='+cs);
+  $('modelnote').textContent=cs=='real'?'Trained on MIMIC-IV. Enter a patient by hand (no MIMIC patients are shown in this app).':'Synthetic examples have a known true clearance curve (dashed), so you can see how close the model gets.';
+  $('patient').innerHTML=ex.map(e=>`<option value="${e.pid}">${e.label}</option>`).join('')+'<option value="custom">custom patient (edit below)</option>';
+  $('patient').onchange=async()=>{const v=$('patient').value;setPatient(v=='custom'?await api('/api/blank?cov='+cs):await api('/api/example/'+v));forecast()};
+  if(!PAT||PAT.cov_set!=cs){setPatient(ex.length?await api('/api/example/'+ex[0].pid):await api('/api/blank?cov='+cs));if(!ex.length)$('patient').value='custom'}
+  forecast();
+}
+function setPatient(p){PAT=p;
+  $('covs').innerHTML=Object.entries(p.cov).map(([k,v])=>`<label>${k} <input data-k="${k}" value="${v==null?'':v}" placeholder="unknown" style="width:90px"></label>`).join('');
+  $('scr').value=p.scr.map(a=>a.join(', ')).join('\n');$('doses').value=p.doses.map(d=>[d.start,d.dur,d.mg].join(', ')).join('\n');
+  $('levels').value=p.levels.map(a=>a.join(', ')).join('\n');
+  const lv=p.levels.map(l=>l[0]); const n=lv.length>=2?Math.round(lv[Math.floor(lv.length/2)]+0.6):48; $('now').value=n;$('nownum').value=n;
+  const past=p.doses.filter(d=>d.start<n); if(past.length){const last=past[past.length-1];$('i_mg').value=Math.round(last.mg/125)*125;}
+}
+function readEditor(){const cov={};document.querySelectorAll('#covs input').forEach(i=>cov[i.dataset.k]=i.value===''?null:+i.value);
+  PAT=Object.assign({},PAT,{pid:'custom',cov,scr:lines($('scr').value).map(a=>[a[0],a[1]]),doses:lines($('doses').value).map(a=>({start:a[0],dur:a[1],mg:a[2]})),
+    levels:lines($('levels').value).map(a=>[a[0],a[1]]),true_cl:null,true_v1:null});$('patient').value='custom'}
+function rateInputs(){const n=nwin(),old=[...document.querySelectorAll('#c_rates input')].map(i=>+i.value);
+  $('c_rates').innerHTML=[...Array(n).keys()].map(k=>`<label class="small" style="margin:0">day ${k+1} <input type="number" value="${old[k]??40}" step="5" style="width:64px"></label>`).join('')}
+function regimen(){const t0=now();
+  if(TAB=='int'){const mg=+$('i_mg').value,iv=+$('i_int').value,du=+$('i_dur').value,f=+$('i_first').value,n=+$('i_n').value,L=+$('i_load').value,out=[];
+    for(let k=0;k<n;k++)out.push({start:+(t0+f+k*iv).toFixed(2),dur:(k==0&&L)?Math.max(du,L/1000):du,mg:(k==0&&L)?L:mg});return out.filter(d=>d.start<336)}
+  if(TAB=='cont'){const L=+$('c_load').value,out=[];if(L)out.push({start:t0,dur:1.5,mg:L});
+    [...document.querySelectorAll('#c_rates input')].forEach((i,k)=>{const r=+i.value,a=t0+24*k,b=Math.min(a+24,336);if(r>0&&b>a)out.push({start:+a.toFixed(2),dur:+(b-a).toFixed(2),mg:+(r*(b-a)).toFixed(1)})});return out}
+  return lines($('cust').value).map(a=>({start:a[0],dur:a[1],mg:a[2]})).filter(d=>d.start>=t0)}
+function regLabel(){const r=RES?RES.regimen:[];if(!r.length)return 'no further doses';const tot=r.reduce((s,d)=>s+d.mg,0);return `${r.length} infusions, ${Math.round(tot)} mg`}
+function body(extra){return Object.assign({model:$('model').value,patient:PAT,now:now(),target_lo:+$('lo').value,target_hi:+$('hi').value,n_windows:nwin(),n_curves:200},extra)}
+async function forecast(){if(!PAT||busy)return;setBusy(true);try{RES=await api('/api/forecast',body({regimen:regimen()}));$('plannote').textContent='';draw()}catch(e){alert(e.message)}setBusy(false)}
+async function planIt(mode){if(!PAT||busy)return;setBusy(true);
+  const prm=mode=='continuous'?{loading:+$('c_load').value,fix_loading:false}:{interval:+$('i_int').value,dur:+$('i_dur').value,first_in_h:+$('i_first').value,auto_loading:$('p_load').checked};
+  try{RES=await api('/api/plan',body({mode,params:prm}));writeBack(mode,RES.regimen,RES.plan);draw();$('orderdet').open=true;$('ordercard').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){alert(e.message)}setBusy(false)}
+function tox(r){const reg=r.regimen||[],ws=r.windows,flag=(v,bad)=>`<span class="pill ${bad?'bad':'good'}">${v}</span>`;
+  const daily=ws.map(w=>reg.reduce((s,d)=>{const a=Math.max(d.start,w.start),b=Math.min(d.start+d.dur,w.end);return s+(b>a?d.mg*(b-a)/d.dur:0)},0)),md=Math.max(0,...daily);
+  const rate=Math.max(0,...reg.map(d=>d.mg/d.dur));
+  return `AUC above: ${ws.map(w=>flag(Math.round(w.p_above*100)+'%',w.p_above>=0.25)).join(' ')}<br>trough &gt; 20: ${ws.map(w=>flag(Math.round(w.p_trough_gt20*100)+'%',w.p_trough_gt20>=0.25)).join(' ')}<br>`+
+    `max daily dose ${flag((md/1000).toFixed(2)+' g',md>4000)} · fastest ${flag(Math.round(rate)+' mg/h',rate>1000)}`}
+async function compareAll(){if(!PAT||busy)return;setBusy(true);const mode=$('cmpmode').value,cs=covSet(),ms=MODELS.filter(m=>m.cov==cs),rows=[];
+  const prm=mode=='continuous'?{loading:+$('c_load').value,fix_loading:false}:{interval:+$('i_int').value,dur:+$('i_dur').value,first_in_h:+$('i_first').value,auto_loading:$('p_load').checked};
+  try{for(const m of ms){const b=Object.assign(body(mode=='forecast'?{regimen:regimen()}:{mode,params:prm}),{model:m.id});
+      const r=await api(mode=='forecast'?'/api/forecast':'/api/plan',b);rows.push([m,r])}}catch(e){alert(e.message)}
+  setBusy(false);if(!rows.length)return;const t=Math.min(335,Math.round(now()+24)),nw=rows[0][1].windows.length,truth=PAT.true_cl?PAT.true_cl[t]:null;
+  $('cmpcard').hidden=false;
+  $('cmpnote').innerHTML=`Task: ${mode=='forecast'?'forecast the regimen in the editor':'plan a '+mode+' regimen'} · now = hour ${now()} · ${rows[0][1].n_levels_used} level(s) used. Clearance shown at hour ${t} (24 h after now)`+(truth?`; true clearance there = <b>${truth.toFixed(2)} L/h</b> (synthetic patient).`:'.')+
+    ' Differences in the band width are differences in how uncertain each prior is about this patient.';
+  $('cmptab').innerHTML='<tr><th class="l">model</th><th class="l">order</th>'+[...Array(nw).keys()].map(k=>`<th>day ${k+1}: AUC median · P(target)</th>`).join('')+'<th>clearance median [80%] (L/h)</th><th>band width</th><th>V1 median (L)</th>'+'<th>toxicity flags: P(AUC > upper target) by day · P(trough > 20) by day · max daily dose · fastest infusion</th></tr>'+
+    rows.map(([m,r])=>{const cq=r.cl_q;return `<tr><td class="l">${m.name}</td><td class="l small">${describe(r.regimen).join('<br>')}</td>`+
+      r.windows.map(w=>`<td>${Math.round(w.auc_q[1])} · <b>${(w.p_target*100).toFixed(1)}%</b></td>`).join('')+
+      `<td>${cq[1][t].toFixed(2)} [${cq[0][t].toFixed(2)}–${cq[2][t].toFixed(2)}]</td><td>${(cq[2][t]-cq[0][t]).toFixed(2)}</td><td>${r.v1_q[1]}</td><td class="l small">${tox(r)}</td></tr>`}).join('');
+  $('cmpcard').scrollIntoView({behavior:'smooth',block:'start'})}
+function writeBack(mode,reg,info){
+  if(mode=='continuous'){document.querySelectorAll('.tabs button')[1].click();const r=info.rates_mg_per_h;$('c_load').value=info.loading_mg;document.querySelectorAll('#c_rates input').forEach((i,k)=>i.value=r[k]??0);
+    $('plannote').textContent=`Plan: loading ${info.loading_mg} mg, then ${r.map(v=>v+' mg/h').join(' → ')} (one rate per 24-h block).`}
+  else if(mode=='fixed'){document.querySelectorAll('.tabs button')[0].click();$('i_mg').value=info.maintenance_mg;$('i_load').value=info.loading_mg;
+    $('plannote').textContent=`Plan: ${info.loading_mg?info.loading_mg+' mg loading, then ':''}${info.maintenance_mg} mg every ${info.interval_h} h (chosen to maximise the probability of being in target on every day).`}
+  else{document.querySelectorAll('.tabs button')[2].click();$('cust').value=reg.map(d=>[d.start,d.dur,d.mg].join(', ')).join('\n');
+    $('plannote').textContent=`Plan: dose sizes ${info.doses_mg.map(v=>v?v+' mg':'hold').join(', ')} every ${info.interval_h} h (adapts to the predicted clearance trend).`}}
+function setBusy(b){busy=b;document.querySelectorAll('button').forEach(x=>x.disabled=b);document.body.style.cursor=b?'wait':''}
+
+// ------------------------------------------------------------------- drawing
+function xr(){const n=now(),hi=Math.min(336,Math.max(n+24*nwin()+12,(PAT.levels.slice(-1)[0]||[0])[0]+12,96));return [0,Math.ceil(hi/24)*24]}
+function frame(svg,W,H,ymax,ylab,xmax){const L=50,R=14,T=22,B=H-28,xs=t=>L+t/xmax*(W-L-R),ys=v=>B-Math.min(v,ymax)/ymax*(B-T);let s='';
+  const step=ymax>60?20:ymax>30?10:ymax>8?2:ymax>3?1:0.5;for(let v=0;v<=ymax+1e-9;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="${C.grid}"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  for(let d=0;d<=xmax;d+=24)s+=`<text x="${xs(d)}" y="${B+15}" text-anchor="middle">day ${d/24}</text>`;s+=`<text x="${L}" y="${T-8}" font-weight="600">${ylab}</text>`;return{s,xs,ys,L,R,T,B,W,H}}
+const poly=(f,arr,col,w,extra='')=>`<polyline fill="none" stroke="${col}" stroke-width="${w}" ${extra} stroke-linejoin="round" points="${arr.map((v,i)=>`${f.xs(i+1).toFixed(1)},${f.ys(v).toFixed(1)}`).join(' ')}"/>`;
+const band=(f,lo,hi,col,op)=>`<polygon fill="${col}" opacity="${op}" points="${hi.map((v,i)=>`${f.xs(i+1).toFixed(1)},${f.ys(v).toFixed(1)}`).concat(lo.map((v,i)=>[i,v]).reverse().map(([i,v])=>`${f.xs(i+1).toFixed(1)},${f.ys(v).toFixed(1)}`)).join(' ')}"/>`;
+const clip=(a,xmax)=>a.slice(0,xmax);
+const clock=t=>{const d=Math.floor(t/24),m=Math.round((t-24*d)*60),hh=String(Math.floor(m/60)).padStart(2,'0'),mm=String(m%60).padStart(2,'0');return `day ${d}, ${hh}:${mm}`};
+const fmt=x=>(+x).toLocaleString(undefined,{maximumFractionDigits:1});
+function describe(reg){
+  if(!reg.length)return ['No further vancomycin after now.'];
+  const isCont=d=>d.dur>=6,load=reg[0]&&!isCont(reg[0])&&reg.slice(1).some(isCont)?reg[0]:null,cont=reg.filter(isCont),bol=reg.filter(d=>!isCont(d));
+  const out=[];
+  if(cont.length){if(load)out.push(`Loading dose <b>${fmt(load.mg)} mg IV over ${fmt(load.dur)} h</b> at ${clock(load.start)} (hour ${fmt(load.start)})`);
+    cont.forEach(d=>out.push(`Continuous IV infusion <b>${fmt(d.mg/d.dur)} mg/h</b> from ${clock(d.start)} to ${clock(d.start+d.dur)} (${fmt(d.mg)} mg over ${fmt(d.dur)} h)`));
+    bol.filter(d=>d!==load).forEach(d=>out.push(`Extra dose ${fmt(d.mg)} mg IV over ${fmt(d.dur)} h at ${clock(d.start)}`));return out}
+  const gaps=bol.slice(1).map((d,i)=>+(d.start-bol[i].start).toFixed(2)),same=a=>a.every(v=>Math.abs(v-a[0])<1e-6);
+  const body=bol.length>1&&bol[0].mg!==bol[1].mg&&same(bol.slice(1).map(d=>d.mg))?bol.slice(1):bol,first=body===bol?null:bol[0];
+  if(first)out.push(`Loading dose <b>${fmt(first.mg)} mg IV over ${fmt(first.dur)} h</b> at ${clock(first.start)} (hour ${fmt(first.start)})`);
+  const bg=body.slice(1).map((d,i)=>+(d.start-body[i].start).toFixed(2));
+  if(body.length>1&&same(body.map(d=>d.mg))&&same(bg)&&same(body.map(d=>d.dur)))
+    out.push(`<b>${fmt(body[0].mg)} mg IV every ${fmt(bg[0])} h</b>, each infused over ${fmt(body[0].dur)} h (${fmt(body[0].mg/body[0].dur)} mg/h), ${body.length} doses from ${clock(body[0].start)} to ${clock(body[body.length-1].start)}`);
+  else out.push(`<b>${body.length} IV doses of varying size</b>: `+body.map(d=>`${fmt(d.mg)} mg at ${clock(d.start)}`).join('; '));
+  return out}
+function renderOrder(){const reg=RES.regimen||[],planned=!!RES.plan,n=now();
+  $('ordertitle').textContent=planned?"Model's suggested order (vancomycin, from now on)":'Regimen being simulated (from now on)';
+  const ws=RES.windows,daily=ws.map(w=>reg.reduce((s,d)=>{const a=Math.max(d.start,w.start),b=Math.min(d.start+d.dur,w.end);return s+(b>a?d.mg*(b-a)/d.dur:0)},0));
+  const lines=describe(reg);
+  $('ordersum').innerHTML=lines.map(l=>`<div>• ${l}</div>`).join('')+
+    `<div class="muted" style="margin-top:4px">Now = hour ${fmt(n)} (${clock(n)}); clock counted from the first dose (hour 0 = day 0, 00:00). `+
+    `Daily amount: ${daily.map((v,k)=>`day ${k+1} after now ${fmt(Math.round(v))} mg`).join(' · ')}.</div>`+
+    `<div style="margin-top:4px">Expected result: `+ws.map((w,k)=>`day ${k+1} AUC ${Math.round(w.auc_q[1])} mg·h/L, <b>${Math.round(w.p_target*100)}%</b> chance in ${$('lo').value}–${$('hi').value}`).join(' · ')+'</div>';
+  $('ordertab').innerHTML='<tr><th>#</th><th class="l">start</th><th>hour</th><th>dose (mg)</th><th>infusion (h)</th><th>rate (mg/h)</th></tr>'+
+    reg.map((d,i)=>`<tr><td>${i+1}</td><td class="l">${clock(d.start)}</td><td>${fmt(d.start)}</td><td>${fmt(d.mg)}</td><td>${fmt(d.dur)}</td><td>${fmt(d.mg/d.dur)}</td></tr>`).join('');
+  const txt=['Vancomycin IV order (research prototype, not for clinical use)'].concat(lines.map(l=>'- '+l.replace(/<[^>]+>/g,'')),
+    reg.map((d,i)=>`${i+1}. ${clock(d.start)} (hour ${fmt(d.start)}): ${fmt(d.mg)} mg over ${fmt(d.dur)} h = ${fmt(d.mg/d.dur)} mg/h`)).join('\n');
+  $('copyorder').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copied').textContent='copied'}catch(e){$('copied').textContent='copy failed'}}}
+function draw(){if(!RES)return;renderOrder();const [,xmax]=xr(),n=now();
+  // concentration
+  const q=RES.conc_q.map(a=>clip(a,xmax)),all=[...q[2],...PAT.levels.map(l=>l[1]),...(RES.conc_true?clip(RES.conc_true,xmax):[])];
+  const ymax=Math.max(30,Math.ceil(Math.max(...all)*1.1/10)*10),f=frame($('cc'),980,360,ymax,'vancomycin concentration (mg/L)',xmax);let s=f.s;
+  s+=`<rect x="${f.xs(n)}" y="${f.T}" width="${f.W-f.R-f.xs(n)}" height="${f.B-f.T}" fill="#eaf2fc" opacity=".35"/>`;
+  RES.conc_samples.forEach(a=>s+=poly(f,clip(a,xmax),C.s1,0.8,'opacity=".18"'));
+  s+=band(f,q[0],q[2],C.s1,.22)+poly(f,q[1],C.s1,2.5)+poly(f,clip(RES.conc_rep,xmax),C.s1,1.5,'stroke-dasharray="1 3"');
+  if(RES.conc_true&&PAT.true_cl)s+=poly(f,clip(RES.conc_true,xmax),C.ink,1.6,'stroke-dasharray="6 4"');
+  PINS.forEach((p,k)=>s+=poly(f,clip(p.conc,xmax),[C.s2,C.s3,C.s4][k],2,'stroke-dasharray="5 3"'));
+  [...RES.past,...RES.regimen].forEach(d=>{if(d.start<xmax){const fut=d.start>=n;s+=`<rect x="${f.xs(d.start)}" y="${f.B-6}" width="${Math.max(2,f.xs(d.start+d.dur)-f.xs(d.start))}" height="6" fill="${fut?C.s1:'#9a9892'}"><title>${fut?'planned':'given'}: ${d.mg} mg over ${d.dur} h at ${d.start} h</title></rect>`}});
+  PAT.levels.forEach(([t,v])=>{if(t<=xmax){const used=t<=n;s+=`<circle cx="${f.xs(t)}" cy="${f.ys(v)}" r="5" fill="${used?C.ink:'#fff'}" stroke="${C.ink}" stroke-width="1.6"><title>${used?'level used':'later level (hidden from the model)'}: ${v} mg/L at ${t} h</title></circle>`}});
+  s+=`<line x1="${f.xs(n)}" x2="${f.xs(n)}" y1="${f.T}" y2="${f.B}" stroke="${C.ink2}" stroke-dasharray="3 3"/><text x="${f.xs(n)+4}" y="${f.T+12}">now</text>`;
+  s+=`<rect id="hit" x="${f.L}" y="${f.T}" width="${f.W-f.L-f.R}" height="${f.B-f.T}" fill="transparent"/><line id="xh" stroke="${C.ink2}" stroke-width="1" opacity="0"/>`;
+  $('cc').innerHTML=s;hover($('cc'),f,xmax);
+  $('leg1').innerHTML=`<span><i class="sw" style="background:${C.s1}"></i>median forecast</span><span><i class="swb" style="background:${C.s1}"></i>80% band</span>`+
+    `<span><i class="sw" style="background:${C.s1};opacity:.35"></i>30 generated trajectories</span><span><i class="sw" style="border-top:2px dotted ${C.s1};height:0"></i>most representative single trajectory</span>`+
+    (RES.conc_true&&PAT.true_cl?`<span><i class="sw" style="border-top:2px dashed ${C.ink};height:0"></i>under the true clearance (synthetic)</span>`:'')+
+    `<span>● level used · ○ later level, hidden</span><span><i class="sw" style="background:#9a9892;height:6px"></i>given / <i class="sw" style="background:${C.s1};height:6px"></i>planned infusions</span>`+
+    PINS.map((p,k)=>`<span><i class="sw" style="border-top:2px dashed ${[C.s2,C.s3,C.s4][k]};height:0"></i>pinned: ${p.label}</span>`).join('');
+  $('stat').innerHTML=`Conditioned on <b>${RES.n_levels_used}</b> level(s) before now · ${RES.n_curves} posterior curves kept from ${RES.n_candidates} generated candidates (effective sample size ${RES.ess}) · V1 ${RES.v1_q[1]} L [${RES.v1_q[0]}–${RES.v1_q[2]}] · ${RES.seconds} s`;
+  // AUC chart
+  const ws=RES.windows,lo=+$('lo').value,hi=+$('hi').value,am=Math.max(hi*1.4,...ws.map(w=>w.auc_q[2]))*1.05;let a='';const W=420,H=230,L=46,T=20,B=H-26,bw=(W-L-14)/Math.max(ws.length,1),ys=v=>B-Math.min(v,am)/am*(B-T);
+  for(let v=0;v<=am;v+=200)a+=`<line x1="${L}" x2="${W-14}" y1="${ys(v)}" y2="${ys(v)}" stroke="${C.grid}"/><text x="${L-5}" y="${ys(v)+4}" text-anchor="end">${v}</text>`;
+  a+=`<rect x="${L}" y="${ys(hi)}" width="${W-L-14}" height="${ys(lo)-ys(hi)}" fill="#0ca30c" opacity=".12"/><text x="${L+4}" y="${ys(hi)-3}">target ${lo}–${hi}</text>`;
+  ws.forEach((w,k)=>{const x=L+k*bw+bw*.25,cx=x+bw*.25;a+=`<rect x="${x}" y="${ys(w.auc_q[1])}" width="${bw*.5}" height="${B-ys(w.auc_q[1])}" rx="3" fill="${C.s1}"><title>day ${k+1}: median ${w.auc_q[1]}, 80% ${w.auc_q[0]}–${w.auc_q[2]}</title></rect>`+
+    `<line x1="${cx}" x2="${cx}" y1="${ys(w.auc_q[0])}" y2="${ys(w.auc_q[2])}" stroke="${C.ink}" stroke-width="1.5"/><text x="${cx}" y="${B+14}" text-anchor="middle">day ${k+1}</text>`});
+  a+=`<text x="${L}" y="${T-6}" font-weight="600">AUC24 (mg·h/L): median and 80% range</text>`;$('auc').innerHTML=a;
+  const pill=p=>`<span class="pill ${p>=.7?'good':p>=.4?'mid':'bad'}">${Math.round(p*100)}%</span>`;
+  $('wtab').innerHTML=`<tr><th class="l">24 h after now</th><th>AUC median [80%]</th><th>P(in target)</th><th>P(above)</th><th>trough median</th><th>P(trough > 20)</th><th>peak median</th></tr>`+
+    ws.map((w,k)=>`<tr><td class="l">day ${k+1} (${Math.round(w.start)}–${Math.round(w.end)} h)</td><td>${Math.round(w.auc_q[1])} [${Math.round(w.auc_q[0])}–${Math.round(w.auc_q[2])}]</td><td>${pill(w.p_target)}</td><td>${Math.round(w.p_above*100)}%</td><td>${w.trough_q[1]}</td><td>${Math.round(w.p_trough_gt20*100)}%</td><td>${w.peak_q[1]}</td></tr>`).join('');
+  // clearance
+  const cq=RES.cl_q.map(a=>clip(a,xmax)),pq=RES.cl_prior_q.map(a=>clip(a,xmax)),tc=PAT.true_cl?clip(PAT.true_cl,xmax):[];
+  const cm=Math.max(2,Math.ceil(Math.max(...cq[2],...pq[2],...tc)*1.1)),g=frame($('cl'),980,240,cm,'clearance (L/h)',xmax);let c=g.s;
+  c+=band(g,pq[0],pq[2],C.s2,.13)+band(g,cq[0],cq[2],C.s1,.28);RES.cl_samples.forEach(a2=>c+=poly(g,clip(a2,xmax),C.s1,0.8,'opacity=".3"'));c+=poly(g,cq[1],C.s1,2.2);
+  if(tc.length)c+=poly(g,tc,C.ink,1.6,'stroke-dasharray="6 4"');c+=`<line x1="${g.xs(n)}" x2="${g.xs(n)}" y1="${g.T}" y2="${g.B}" stroke="${C.ink2}" stroke-dasharray="3 3"/>`;$('cl').innerHTML=c;
+  $('leg2').innerHTML=`<span><i class="swb" style="background:${C.s2}"></i>prior 80% (before using levels)</span><span><i class="swb" style="background:${C.s1}"></i>posterior 80% (after the levels)</span><span><i class="sw" style="background:${C.s1}"></i>posterior median</span><span><i class="sw" style="background:${C.s1};opacity:.4"></i>generated clearance histories</span>`+(tc.length?`<span><i class="sw" style="border-top:2px dashed ${C.ink};height:0"></i>true clearance (synthetic)</span>`:'');
+}
+function hover(svg,f,xmax){const tip=$('tip'),xh=svg.querySelector('#xh');svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*f.W;
+  if(x<f.L||x>f.W-f.R){tip.style.display='none';xh.setAttribute('opacity',0);return}const t=Math.max(1,Math.min(xmax,Math.round((x-f.L)/(f.W-f.L-f.R)*xmax))),i=t-1;
+  xh.setAttribute('x1',f.xs(t));xh.setAttribute('x2',f.xs(t));xh.setAttribute('y1',f.T);xh.setAttribute('y2',f.B);xh.setAttribute('opacity',.6);
+  tip.innerHTML=`<b>hour ${t}</b> (day ${Math.floor(t/24)})<br>median ${RES.conc_q[1][i]} mg/L<br>80%: ${RES.conc_q[0][i]}–${RES.conc_q[2][i]}<br>representative ${RES.conc_rep[i]}`+(RES.conc_true&&PAT.true_cl?`<br>true-CL ${RES.conc_true[i]}`:'')+`<br>clearance ${RES.cl_q[1][i]} L/h`;
+  tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+10)+'px'};svg.onmouseleave=()=>{tip.style.display='none';xh.setAttribute('opacity',0)}}
+init().then(()=>{const h=location.hash.slice(1);if(h.startsWith("plan-"))setTimeout(()=>planIt(h.slice(5)),4000);if(h.startsWith("cmp-"))setTimeout(()=>{$("cmpmode").value=h.slice(4);compareAll()},4000)});
+</script></body></html>

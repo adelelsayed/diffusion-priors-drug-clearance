@@ -1,0 +1,11 @@
+# v3 synthetic study (ANALYSIS_PLAN R3.2): EM-trained FM with the v3 code, oracle FM and PopPK in four test worlds
+python tools/make_struct_world.py
+python tools/sde2_recovery_check.py 2340 null
+python experiments/run_em.py --threads 3 --name fm_s0 --n 11000 --seed 0 --out_root runs/v3synth
+python experiments/run_em.py --threads 3 --name fm_s1 --n 11000 --seed 1 --out_root runs/v3synth
+python experiments/run_em.py --threads 3 --name fm_s2 --n 11000 --seed 2 --out_root runs/v3synth
+#BARRIER
+python experiments/evaluate.py --threads 3 --data data/synth/test2k_s202.pt --baselines B2,B1,B0 --b0_error runs/v3synth/fm_s0/error_b0.json --flow runs/v3synth/fm_s0 --flow runs/v3synth/fm_s1 --flow runs/v3synth/fm_s2 --oracle data/synth/oracle_fm_20000_60.pt --out runs/v3synth/eval_matched
+python experiments/evaluate.py --threads 3 --data data/synth/test2k_mismatch_s404.pt --baselines B2,B1,B0 --b0_error runs/v3synth/fm_s0/error_b0.json --flow runs/v3synth/fm_s0 --flow runs/v3synth/fm_s1 --flow runs/v3synth/fm_s2 --oracle data/synth/oracle_fm_20000_60.pt --out runs/v3synth/eval_distribution
+python experiments/evaluate.py --threads 3 --data data/synth/test2k_rec_s212.pt --baselines B2,B1,B0 --b0_error runs/v3synth/fm_s0/error_b0.json --flow runs/v3synth/fm_s0 --flow runs/v3synth/fm_s1 --flow runs/v3synth/fm_s2 --oracle data/synth/oracle_fm_20000_60.pt --out runs/v3synth/eval_records
+python experiments/evaluate.py --threads 3 --data data/synth/test2k_struct_s505.pt --baselines B2,B1,B0 --b0_error runs/v3synth/fm_s0/error_b0.json --flow runs/v3synth/fm_s0 --flow runs/v3synth/fm_s1 --flow runs/v3synth/fm_s2 --oracle data/synth/oracle_fm_20000_60.pt --out runs/v3synth/eval_structural
