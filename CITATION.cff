@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or paper, please cite it as below."
+title: "Exploring Diffusion-Family Generative Models for Drug-Clearance Trajectories in Therapeutic Drug Monitoring"
+type: software
+version: 1.0.0
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/adelelsayed/diffusion-priors-drug-clearance"
+abstract: >-
+  Code for a study of diffusion-family generative priors (flow matching, score
+  diffusion and mean-reverting stochastic priors) over time-varying drug
+  clearance, trained from routine therapeutic drug monitoring records by
+  Monte-Carlo EM through a two-compartment pharmacokinetic model and evaluated
+  on vancomycin courses from MIMIC-IV. No patient data and no trained model
+  weights are included.
+authors:
+  - family-names: "Elsayed"
+    given-names: "Adel"
+    orcid: "https://orcid.org/0009-0009-2892-1200"
+keywords:
+  - flow matching
+  - diffusion models
+  - generative priors
+  - Monte Carlo EM
+  - pharmacokinetics
+  - therapeutic drug monitoring
+  - vancomycin
+  - MIMIC-IV
+preferred-citation:
+  type: article
+  title: "Exploring Diffusion-Family Generative Models for Drug-Clearance Trajectories in Therapeutic Drug Monitoring: Flow Matching, Score Diffusion and Stochastic Priors against Classical Population Pharmacokinetics"
+  year: 2026
+  authors:
+    - family-names: "Elsayed"
+      given-names: "Adel"
+      orcid: "https://orcid.org/0009-0009-2892-1200"

@@ -1,0 +1,43 @@
+{
+  "title": "Exploring Diffusion-Family Generative Models for Drug-Clearance Trajectories in Therapeutic Drug Monitoring: Flow Matching, Score Diffusion and Stochastic Priors against Classical Population Pharmacokinetics",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Diffusion-family generative priors (flow matching, score diffusion and mean-reverting stochastic priors) over time-varying drug clearance, trained from routine therapeutic drug monitoring records by Monte-Carlo EM through a two-compartment pharmacokinetic model and evaluated on 13,365 vancomycin training courses from MIMIC-IV. This record contains the paper and the accompanying code. No patient data and no trained model weights are included; MIMIC-IV is available to credentialed users from PhysioNet.",
+  "creators": [
+    {
+      "name": "Elsayed, Adel",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0009-2892-1200"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "flow matching",
+    "diffusion models",
+    "generative priors",
+    "Monte Carlo EM",
+    "pharmacokinetics",
+    "therapeutic drug monitoring",
+    "vancomycin",
+    "MIMIC-IV",
+    "Bayesian forecasting"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/adelelsayed/diffusion-priors-drug-clearance",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.13026/6mm1-ek67",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.13026/rrj1-ny66",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
