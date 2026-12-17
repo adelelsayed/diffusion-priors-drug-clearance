@@ -96,5 +96,10 @@ sources themselves are not redistributed.
 If you use this code, please cite the preprint:
 
 Adel Elsayed Mahmoud Sayed Aly (2026). Exploring Diffusion-Family Generative Models for Drug-Clearance Trajectories in Therapeutic Drug
-Monitoring: Flow Matching, Score Diffusion and Stochastic Priors against Classical Population Pharmacokinetics. medRxiv.
-(DOI to be added when the preprint is posted.)
+Monitoring: Flow Matching, Score Diffusion and Stochastic Priors against Classical Population Pharmacokinetics. Zenodo.
+https://doi.org/10.5281/zenodo.25331763
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331763.svg)](https://doi.org/10.5281/zenodo.25331763)
+
+The paper PDF is in `paper/`. The DOI above always resolves to the latest version; version 1.0.0 is
+https://doi.org/10.5281/zenodo.25331764

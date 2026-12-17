@@ -5,6 +5,7 @@ type: software
 version: 1.0.0
 date-released: "2026-12-17"
 license: MIT
+doi: "10.5281/zenodo.25331763"
 repository-code: "https://github.com/adelelsayed/diffusion-priors-drug-clearance"
 abstract: >-
   Code for a study of diffusion-family generative priors (flow matching, score
@@ -34,3 +35,5 @@ preferred-citation:
     - family-names: "Elsayed"
       given-names: "Adel"
       orcid: "https://orcid.org/0009-0009-2892-1200"
+  doi: "10.5281/zenodo.25331763"
+  url: "https://doi.org/10.5281/zenodo.25331763"
